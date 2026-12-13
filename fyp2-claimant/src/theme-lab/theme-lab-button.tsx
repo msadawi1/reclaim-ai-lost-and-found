@@ -1,4 +1,4 @@
-/** DEV TOOL: floating entry to the Theme Lab. Renders nothing outside dev builds. */
+/** DEV TOOL: floating entry to Live settings. Renders nothing outside dev builds. */
 import { useRouter } from 'expo-router';
 import { Platform, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,8 +18,8 @@ export function ThemeLabButton() {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Open Theme Lab"
-      onPress={() => router.push('/theme-lab')}
+      accessibilityLabel="Open live settings"
+      onPress={() => router.push('/live-settings')}
       style={[
         styles.button,
         { backgroundColor: theme.accent, bottom: insets.bottom + TAB_BAR_HEIGHT + Spacing.three },

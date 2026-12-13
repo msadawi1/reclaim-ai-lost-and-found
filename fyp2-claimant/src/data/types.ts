@@ -51,8 +51,9 @@ export type LostItemReportSummary = {
 
 /**
  * A found item as a claimant may see it before verification (FR-4).
- * Deliberately has no photo, colour, brand, description or distinctive
- * features, so those fields cannot reach a claimant screen by accident.
+ * Deliberately has no colour, brand, description or distinctive features,
+ * so those fields cannot reach a claimant screen by accident. The photo is
+ * an open decision (see `photo`).
  */
 export type FoundItemListing = {
   id: string;

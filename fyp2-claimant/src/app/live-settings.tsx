@@ -1,5 +1,5 @@
 /**
- * DEV TOOL: Theme Lab. Opens as a half-height sheet over Home so palette and font
+ * DEV TOOL: Live settings. Opens as a half-height sheet over Home so sample reports, palette and font
  * changes show live on the real screen. Export the winner and bake it into theme.ts.
  */
 import * as Font from 'expo-font';
@@ -16,6 +16,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useAppearancePreference } from '@/lib/appearance';
 import { FONT_OPTIONS } from '@/theme-lab/fonts';
 import { EDITABLE_TOKENS, THEME_PRESETS, type EditableToken } from '@/theme-lab/presets';
+import { SampleReportsSection } from '@/theme-lab/sample-reports-section';
 import { useThemeLab } from '@/theme-lab/theme-lab-provider';
 
 type Scheme = 'light' | 'dark';
@@ -26,7 +27,7 @@ function changedTokens(base: ThemeColors, resolved: ThemeColors) {
   );
 }
 
-export default function ThemeLabScreen() {
+export default function LiveSettingsScreen() {
   const router = useRouter();
   const theme = useTheme();
   const lab = useThemeLab();
@@ -40,7 +41,7 @@ export default function ThemeLabScreen() {
     const previews = FONT_OPTIONS.flatMap((f) => (f.faces ? [[f.faces[600].family, f.faces[600].source]] : []));
     Font.loadAsync(Object.fromEntries(previews))
       .then(() => setPreviewsReady(true))
-      .catch((error) => console.error('Theme Lab: could not load font previews', error));
+      .catch((error) => console.error('Live settings: could not load font previews', error));
   }, []);
 
   const resolvedFor = (s: Scheme): ThemeColors => ({
@@ -57,18 +58,18 @@ export default function ThemeLabScreen() {
       dark: changedTokens(Colors.dark, resolvedFor('dark')),
     };
     Share.share({ message: JSON.stringify(payload, null, 2) }).catch((error) =>
-      console.error('Theme Lab: could not share theme', error),
+      console.error('Live settings: could not share theme', error),
     );
   };
 
   return (
     <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={styles.scroll}>
       <View style={styles.headerRow}>
-        <AppText variant="title">Theme Lab</AppText>
+        <AppText variant="title">Live settings</AppText>
         <View style={styles.headerActions}>
           <Pressable accessibilityRole="button" hitSlop={8} onPress={lab.reset}>
             <AppText variant="subhead" color="accentText" style={styles.semibold}>
-              Reset
+              Reset theme
             </AppText>
           </Pressable>
           <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.back()}>
@@ -88,10 +89,14 @@ export default function ThemeLabScreen() {
           selectedIndex={scheme === 'dark' ? 1 : 0}
           onChange={(e) =>
             setPreference(e.nativeEvent.selectedSegmentIndex === 1 ? 'dark' : 'light').catch((error) =>
-              console.error('Theme Lab: could not switch appearance', error),
+              console.error('Live settings: could not switch appearance', error),
             )
           }
         />
+      </Section>
+
+      <Section title="Sample reports">
+        <SampleReportsSection />
       </Section>
 
       <Section title="Ready-made themes">
@@ -171,7 +176,7 @@ export default function ThemeLabScreen() {
               accessibilityState={{ selected }}
               disabled={lab.fontLoading}
               onPress={() =>
-                lab.setFont(font.id).catch((error) => console.error('Theme Lab: could not load font', error))
+                lab.setFont(font.id).catch((error) => console.error('Live settings: could not load font', error))
               }
               style={[
                 styles.fontRow,

@@ -1,5 +1,5 @@
 import { SAMPLE_FOUND_ITEMS } from '@/data/sample-found-items-repository';
-import type { HomeData, HomeRepository } from '@/data/types';
+import type { HomeData, HomeRepository, LostItemReportSummary } from '@/data/types';
 
 /**
  * SAMPLE DATA ONLY. Stands in for the FastAPI backend until it exists.
@@ -62,12 +62,24 @@ function delay(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// The dev Live settings panel adds and removes sample reports here; a reload resets them.
+let sampleReports: LostItemReportSummary[] = SAMPLE_SCENARIO === 'firstRun' ? firstRunHome.reports : activeHome.reports;
+
+export function addSampleReport(report: LostItemReportSummary) {
+  sampleReports = [report, ...sampleReports];
+}
+
+export function removeSampleReport(id: string) {
+  sampleReports = sampleReports.filter((report) => report.id !== id);
+}
+
 export const sampleHomeRepository: HomeRepository = {
   async getHome() {
     await delay(SAMPLE_LATENCY_MS);
     if (SAMPLE_SCENARIO === 'error') {
       throw new Error('Sample network failure');
     }
-    return SAMPLE_SCENARIO === 'firstRun' ? firstRunHome : activeHome;
+    const base = SAMPLE_SCENARIO === 'firstRun' ? firstRunHome : activeHome;
+    return { ...base, reports: sampleReports };
   },
 };

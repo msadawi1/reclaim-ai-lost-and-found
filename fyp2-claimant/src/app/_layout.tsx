@@ -48,9 +48,9 @@ export default function RootLayout() {
               <Stack.Screen name="reports/[id]" options={{ title: 'Report' }} />
               {/* DEV TOOL: half-height sheet so the screen behind updates live. */}
               <Stack.Screen
-                name="theme-lab"
+                name="live-settings"
                 options={{
-                  title: 'Theme Lab',
+                  title: 'Live settings',
                   presentation: 'formSheet',
                   sheetAllowedDetents: [0.5, 0.92],
                   sheetGrabberVisible: true,
