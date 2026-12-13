@@ -1,0 +1,9 @@
+@import './styles/fonts.css';
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+@import 'tw-animate-css';
+@import './styles/theme.css';
+
+body {
+  margin: 0;
+}
