@@ -36,8 +36,8 @@ Ownership is proven, not asserted. A found item's photo, colour, brand and disti
 
 - The claimant files a lost-item report on a phone, browses found items (type and location only), receives a ranked match list, completes a verification session, follows a status tracker, then collects the item in person.
 - The staff officer works at a desk with a found item in hand: photograph it, review and edit the VLM-extracted fields, check ranked matches, and work through the handover queue. Direct release (skipping verification) is a staff-only action.
-- Claimants and staff get email notifications (probable match found; case awaiting review).
-- Status tracker stages: filed → matched → verified → approved, plus a separate "collected" indicator once the handover is recorded.
+- Claimants get an email when a probable match is found (FR-10). Staff get an email when a case is awaiting review (FR-11). Push notifications are optional scope.
+- Statuses come from the report's class model. Record: searching, matched, resolved. Recovery case: verificationPending, verificationFailed, detailsReleased, claimantDeclined, awaitingStaffReview, approved, rejected, closed. How these appear on screen (the status tracker, FR-8 / UR-4) is still a design decision.
 
 ## Capabilities and Constraints
 
@@ -46,7 +46,8 @@ Ownership is proven, not asserted. A found item's photo, colour, brand and disti
 - **VLM output:** structured fields (type, colour, brand), a general description, and a list of distinctive features. Staff review and edit all of them before the record is finalised. All of them feed matching, and distinctive features also drive verification questions.
 - **Smart suggestions (FR-3)** for claimants who have no photo.
 - **Stack (planned):** PostgreSQL + pgvector, FastAPI backend, React Native claimant app (`fyp2-claimant/`), Next.js staff & admin dashboard (`fyp2-staff-admin/`).
-- **Undecided:** the VLM model, the embedding model (SBERT or Qwen3 Embedding), hosting, the attribute schema (item_type list, colour palette, VLM JSON contract), whether there is a live campus pilot, and the FYP2 presentation date.
+- **Undecided:** the VLM model, the embedding model (SBERT or Qwen3 Embedding), hosting, the attribute schema (item_type list, colour palette, VLM JSON contract), and the FYP2 presentation date.
+- **Deployment:** the report scope says the system is not deployed to real users and processes no real personal data. A pilot with MMU students and staff is optional scope only.
 - **No numeric speed targets.** Response time is measured and reported, not designed against a target.
 - **Deadline:** FYP2 final report due 15 Feb 2027.
 
@@ -58,9 +59,9 @@ Ownership is proven, not asserted. A found item's photo, colour, brand and disti
 
 ## Evidence on Hand
 
-- `fyp1-demo/`: the frontend-only FYP1 prototype with scripted AI, plus its specs in `fyp1-demo/docs/spec-*.md` (flows as acceptance criteria).
-- `fyp1-demo/docs/design/screens/`: screenshots of the FYP1 Figma Make screens (claimant, staff, admin, login).
-- FYP1 interim report (submitted July 2026) at `C:\Users\Moham\Documents\fyp1-report\Template\paper.qmd`. Read only.
+- **Primary reference:** the FYP1 report at `C:\Users\Moham\Documents\fyp1-report\Template\paper.qmd` (read only). Its requirements (Ch3: FR-1–17, NFR-1–8, UR-1–10) and flows (Ch4 activity and sequence diagrams) are binding. Its Ch4 interface mockups only give direction for the flows; they are not layouts to copy.
+- **Research evidence (report Ch3):** a survey of 33 MMU Cyberjaya respondents. 61% have lost an item on campus and 73% don't know how to recover one. 79% expect to prove ownership, and 76% would trust the process more with verification questions. 85% would use a dedicated app, and saving time is the top priority. An interview with the Security Department found that staff never show an item before the claimant answers questions. Reclaim formalises that existing practice.
+- **Secondary, may be outdated:** the `fyp1-demo/` prototype, its specs (`fyp1-demo/docs/spec-*.md`) and its screens (`fyp1-demo/docs/design/screens/`). Treat them as evidence to question, not as requirements.
 - **Not yet available:** the evaluation dataset (found-item photos, ground-truth attributes, realistic lost-item descriptions), user testimonials and real usage data. Do not invent any of these.
 
 ## Product Principles
@@ -69,7 +70,7 @@ Ownership is proven, not asserted. A found item's photo, colour, brand and disti
 2. **Proof before disclosure.** Never weaken the hidden-attribute gate for convenience. Every claimant-facing view respects it.
 3. **Humans decide.** AI extracts and ranks; staff review, edit and approve. Show the AI's output as editable suggestions, not verdicts.
 4. **Simple over clever.** There is no formal accessibility mandate, but plain language, clear status and simple flows come before extra features.
-5. **Honest system.** Show real states (searching, matched, verified, approved, collected) and real confidence. Never fake certainty.
+5. **Honest system.** Show real states and real match confidence. Never fake certainty.
 
 ## Accessibility & Inclusion
 

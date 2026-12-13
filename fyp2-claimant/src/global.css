@@ -1,0 +1,5 @@
+/* Web preview only: native builds use the platform system font (SF Pro / Roboto). */
+html,
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+}
