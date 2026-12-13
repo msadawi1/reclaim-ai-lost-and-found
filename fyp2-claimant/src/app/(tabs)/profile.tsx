@@ -1,18 +1,12 @@
-import NativeSegmentedControl, {
-  type SegmentedControlProps,
-} from '@react-native-segmented-control/segmented-control';
-import type { ComponentType } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { Card } from '@/components/card';
+import { SegmentedControl } from '@/components/segmented-control';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useAppearancePreference, type AppearancePreference } from '@/lib/appearance';
-
-// The package's bundled class typings predate RN 0.88's types; the runtime component is fine.
-const SegmentedControl = NativeSegmentedControl as unknown as ComponentType<SegmentedControlProps>;
 
 const OPTIONS: { label: string; value: AppearancePreference }[] = [
   { label: 'System', value: 'system' },

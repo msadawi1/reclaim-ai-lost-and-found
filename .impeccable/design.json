@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T10:19:27+00:00",
+  "title": "Design System: Reclaim",
+  "extensions": {
+    "colorMeta": {
+      "harbour-blue": {
+        "role": "primary",
+        "displayName": "Harbour Blue",
+        "canonical": "#1F4E8C",
+        "tonalRamp": [
+          "#182435",
+          "#173A68",
+          "#22569A",
+          "#2E74D1",
+          "#6096DC",
+          "#92B7E7",
+          "#C5D8F2",
+          "#EDF2F7"
+        ]
+      },
+      "harbour-blue-dark": {
+        "role": "primary",
+        "displayName": "Harbour Blue (dark)",
+        "canonical": "#4D86D6",
+        "tonalRamp": [
+          "#182435",
+          "#183968",
+          "#235499",
+          "#3072CF",
+          "#6194DB",
+          "#93B6E6",
+          "#C5D8F2",
+          "#EDF1F7"
+        ]
+      },
+      "band-dark": {
+        "role": "neutral",
+        "displayName": "Band (dark)",
+        "canonical": "#1D4479",
+        "tonalRamp": [
+          "#182434",
+          "#193A67",
+          "#245698",
+          "#3174CE",
+          "#6395DA",
+          "#94B7E5",
+          "#C5D8F1",
+          "#EEF2F7"
+        ]
+      },
+      "focus-on-band": {
+        "role": "primary",
+        "displayName": "Focus on Band",
+        "canonical": "#4D86D6",
+        "tonalRamp": [
+          "#182435",
+          "#183968",
+          "#235499",
+          "#3072CF",
+          "#6194DB",
+          "#93B6E6",
+          "#C5D8F2",
+          "#EDF1F7"
+        ]
+      },
+      "focus-on-band-dark": {
+        "role": "primary",
+        "displayName": "Focus on Band (dark)",
+        "canonical": "#74A3E5",
+        "tonalRamp": [
+          "#172436",
+          "#14386B",
+          "#1E539F",
+          "#2871D7",
+          "#5C93E0",
+          "#8FB5EA",
+          "#C3D7F4",
+          "#EDF1F7"
+        ]
+      },
+      "mist": {
+        "role": "primary",
+        "displayName": "Mist",
+        "canonical": "#E2EBF7",
+        "tonalRamp": [
+          "#192433",
+          "#1C3B64",
+          "#295794",
+          "#3775C8",
+          "#6796D5",
+          "#97B7E2",
+          "#C7D8F0",
+          "#EEF2F7"
+        ]
+      },
+      "mist-dark": {
+        "role": "primary",
+        "displayName": "Mist (dark)",
+        "canonical": "#17294A",
+        "tonalRamp": [
+          "#1A2332",
+          "#1E3661",
+          "#2D5090",
+          "#3C6CC3",
+          "#6B8FD1",
+          "#9AB2E0",
+          "#C9D6EE",
+          "#EEF1F6"
+        ]
+      },
+      "mist-text-dark": {
+        "role": "neutral",
+        "displayName": "Mist Text (dark)",
+        "canonical": "#A9C8F2",
+        "tonalRamp": [
+          "#152437",
+          "#11396F",
+          "#1954A4",
+          "#2171DE",
+          "#5793E6",
+          "#8CB5EE",
+          "#C1D7F6",
+          "#EDF1F8"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F4F7FB",
+        "tonalRamp": [
+          "#1C2531",
+          "#223B5D",
+          "#32588A",
+          "#4477BB",
+          "#7198CB",
+          "#9EB8DC",
+          "#CBD9EC",
+          "#EFF2F6"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "#0A111C",
+        "tonalRamp": [
+          "#1B2431",
+          "#22395E",
+          "#32548B",
+          "#4372BC",
+          "#7094CC",
+          "#9DB6DC",
+          "#CAD8EC",
+          "#EFF1F6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5E5E5E",
+          "#808080",
+          "#9E9E9E",
+          "#BDBDBD",
+          "#DBDBDB",
+          "#F2F2F2"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "#121B29",
+        "tonalRamp": [
+          "#1D242F",
+          "#273A59",
+          "#3A5683",
+          "#4E75B1",
+          "#7896C4",
+          "#A3B7D7",
+          "#CDD8E9",
+          "#EFF2F5"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Surface Muted",
+        "canonical": "#EBF0F7",
+        "tonalRamp": [
+          "#1C2530",
+          "#243B5B",
+          "#365887",
+          "#4976B6",
+          "#7597C8",
+          "#A0B8D9",
+          "#CCD9EB",
+          "#EFF2F6"
+        ]
+      },
+      "surface-muted-dark": {
+        "role": "neutral",
+        "displayName": "Surface Muted (dark)",
+        "canonical": "#1A2536",
+        "tonalRamp": [
+          "#1E252E",
+          "#293B56",
+          "#3D577F",
+          "#5376AC",
+          "#7C97C0",
+          "#A5B8D4",
+          "#CFD9E8",
+          "#F0F2F5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111C2B",
+        "tonalRamp": [
+          "#1C2530",
+          "#243B5B",
+          "#355887",
+          "#4877B7",
+          "#7498C8",
+          "#A0B8D9",
+          "#CCD9EB",
+          "#EFF2F6"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#EEF3F9",
+        "tonalRamp": [
+          "#1B2531",
+          "#213D5E",
+          "#315A8B",
+          "#437ABC",
+          "#709ACC",
+          "#9DBADC",
+          "#CADAEC",
+          "#EFF2F6"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#556274",
+        "tonalRamp": [
+          "#23262A",
+          "#363E4A",
+          "#505C6D",
+          "#6C7C93",
+          "#8F9CAD",
+          "#B2BBC7",
+          "#D6DAE1",
+          "#F1F2F3"
+        ]
+      },
+      "ink-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Ink Secondary (dark)",
+        "canonical": "#A0AEC2",
+        "tonalRamp": [
+          "#21252B",
+          "#323D4E",
+          "#4A5B73",
+          "#647B9B",
+          "#899AB3",
+          "#AEBACB",
+          "#D4DAE3",
+          "#F1F2F4"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DDE4EE",
+        "tonalRamp": [
+          "#1F252E",
+          "#2B3C55",
+          "#3F597E",
+          "#5578AA",
+          "#7E98BE",
+          "#A7B9D3",
+          "#CFD9E7",
+          "#F0F2F5"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#263347",
+        "tonalRamp": [
+          "#1F252D",
+          "#2C3C53",
+          "#42587B",
+          "#5977A6",
+          "#8198BB",
+          "#A9B8D1",
+          "#D0D9E6",
+          "#F0F2F5"
+        ]
+      },
+      "on-band": {
+        "role": "neutral",
+        "displayName": "On Band",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5E5E5E",
+          "#808080",
+          "#9E9E9E",
+          "#BDBDBD",
+          "#DBDBDB",
+          "#F2F2F2"
+        ]
+      },
+      "ready-green": {
+        "role": "semantic",
+        "displayName": "Ready Green",
+        "canonical": "#4ADE80",
+        "tonalRamp": [
+          "#163622",
+          "#146C34",
+          "#1DA04D",
+          "#27D868",
+          "#5BE18C",
+          "#8FEBB0",
+          "#C3F4D5",
+          "#EDF8F1"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success",
+        "canonical": "#15803D",
+        "tonalRamp": [
+          "#163722",
+          "#126E34",
+          "#1BA24D",
+          "#24DB68",
+          "#59E48D",
+          "#8DECB1",
+          "#C2F5D5",
+          "#EDF8F1"
+        ]
+      },
+      "success-soft": {
+        "role": "semantic",
+        "displayName": "Success Soft",
+        "canonical": "#DCFCE7",
+        "tonalRamp": [
+          "#133A20",
+          "#0A752F",
+          "#0FAE46",
+          "#14EB5E",
+          "#4CF085",
+          "#85F5AB",
+          "#BDF9D2",
+          "#ECF9F0"
+        ]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Warning",
+        "canonical": "#B45309",
+        "tonalRamp": [
+          "#3B2311",
+          "#793806",
+          "#B45309",
+          "#F3700C",
+          "#F69246",
+          "#F9B581",
+          "#FCD7BB",
+          "#F9F1EB"
+        ]
+      },
+      "warning-soft": {
+        "role": "semantic",
+        "displayName": "Warning Soft",
+        "canonical": "#FEF3C7",
+        "tonalRamp": [
+          "#3C3410",
+          "#7D6502",
+          "#B99503",
+          "#FBC904",
+          "#FCD641",
+          "#FDE37D",
+          "#FEF0B9",
+          "#FAF7EB"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger",
+        "canonical": "#B91C1C",
+        "tonalRamp": [
+          "#371515",
+          "#6F1111",
+          "#A41919",
+          "#DD2222",
+          "#E65757",
+          "#EE8C8C",
+          "#F6C1C1",
+          "#F8EDED"
+        ]
+      },
+      "danger-soft": {
+        "role": "semantic",
+        "displayName": "Danger Soft",
+        "canonical": "#FEE2E2",
+        "tonalRamp": [
+          "#3C1111",
+          "#7B0404",
+          "#B60606",
+          "#F70808",
+          "#F94444",
+          "#FB7F7F",
+          "#FDBABA",
+          "#F9EBEB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and empty-state titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Card titles, item names, button labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Input text and running copy."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Supporting copy, tips, chip labels."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Metadata, found times, tracker labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Badges and small chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ambient",
+        "value": "0 2px 10px rgba(17, 28, 43, 0.07)",
+        "purpose": "Every card; dark mode uses rgba(0, 0, 0, 0.35). The only resting shadow."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.25)",
+        "purpose": "Dev-only Theme Lab button; not for product UI."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "240ms cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "Search focus, inbox and quick actions stepping aside (ease-out cubic). Drops to 0ms with reduced motion."
+      },
+      {
+        "name": "content-fade",
+        "value": "220ms fade-in",
+        "purpose": "Swapping Home content between browse and search modes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "content-max",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "The one main action in a view.",
+      "html": "<button class=\"ds-btn-filled\">Report a lost item</button>",
+      "css": ".ds-btn-filled{font-family:Outfit,system-ui,sans-serif;background:#1F4E8C;color:#fff;font-size:17px;font-weight:600;line-height:22px;height:50px;padding:0 20px;border:none;border-radius:14px;width:100%;cursor:pointer;transition:opacity .15s}.ds-btn-filled:hover{opacity:.92}.ds-btn-filled:active{opacity:.85}.ds-btn-filled:focus-visible{outline:2px solid #4D86D6;outline-offset:2px}"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary action on a white surface.",
+      "html": "<button class=\"ds-btn-tonal\">Clear filters</button>",
+      "css": ".ds-btn-tonal{font-family:Outfit,system-ui,sans-serif;background:#E2EBF7;color:#1F4E8C;font-size:17px;font-weight:600;line-height:22px;height:50px;padding:0 20px;border:none;border-radius:14px;width:100%;cursor:pointer}.ds-btn-tonal:hover{background:#D6E3F4}.ds-btn-tonal:active{opacity:.85}.ds-btn-tonal:focus-visible{outline:2px solid #4D86D6;outline-offset:2px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Quiet action inside a tinted box, e.g. Open in Maps.",
+      "html": "<div class=\"ds-muted-box\"><button class=\"ds-btn-outlined\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>Open in Maps</button></div>",
+      "css": ".ds-muted-box{background:#EBF0F7;border-radius:14px;padding:16px}.ds-btn-outlined{font-family:Outfit,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1F4E8C;font-size:17px;font-weight:500;height:50px;width:100%;border:1px solid #DDE4EE;border-radius:14px;cursor:pointer}.ds-btn-outlined:hover{border-color:#B9C7DA}.ds-btn-outlined:active{opacity:.85}.ds-btn-outlined:focus-visible{outline:2px solid #4D86D6;outline-offset:2px}"
+    },
+    {
+      "name": "Header Band with Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Home header: search, inbox and the two quick actions on Harbour Blue.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-row\"><label class=\"ds-search\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#556274\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input placeholder=\"Search “umbrella”\"></label><button class=\"ds-inbox\" aria-label=\"Inbox\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 13h5l1 3h6l1-3h5\"/><path d=\"M5 5h14l2 8v6H3v-6z\"/></svg></button></div><div class=\"ds-actions\"><button class=\"ds-quick\">I lost something</button><button class=\"ds-quick\">I found something</button></div></div>",
+      "css": ".ds-band{background:#1F4E8C;padding:16px 20px 20px}.ds-row{display:flex;gap:12px;align-items:center}.ds-search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #fff;border-radius:14px;height:48px;padding:0 16px;transition:border-color .24s cubic-bezier(.33,1,.68,1)}.ds-search:focus-within{border-color:#4D86D6}.ds-search input{font-family:Outfit,system-ui,sans-serif;flex:1;border:none;outline:none;font-size:16px;color:#111C2B;background:transparent}.ds-inbox{width:44px;height:44px;border-radius:999px;border:none;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer}.ds-inbox:focus-visible,.ds-quick:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-actions{display:flex;gap:12px;margin-top:16px}.ds-quick{font-family:Outfit,system-ui,sans-serif;flex:1;min-height:52px;border:none;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:600;cursor:pointer}.ds-quick:hover{background:rgba(255,255,255,.2)}.ds-quick:active{opacity:.7}"
+    },
+    {
+      "name": "Report Card",
+      "kind": "card",
+      "refersTo": "status-band",
+      "description": "Signature card: solid status band with headline, message, tracker and one action.",
+      "html": "<article class=\"ds-report\"><div class=\"ds-report-band\"><div class=\"ds-id\"><span class=\"ds-new\">New</span><strong>Black backpack</strong><span class=\"ds-muted\">· Lost 11 Dec</span></div><h3>2 possible matches</h3><p>Verify it’s yours to unlock photos and details.</p><ol class=\"ds-track\"><li class=\"past\">Reported</li><li class=\"current\">Matched</li><li>Details unlocked</li><li>Ready to collect</li></ol><button class=\"ds-band-action\">Review matches</button></div></article>",
+      "css": ".ds-report{font-family:Outfit,system-ui,sans-serif;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(17,28,43,.07);background:#fff;max-width:360px}.ds-report-band{background:#1F4E8C;color:#fff;padding:20px;display:grid;gap:12px}.ds-id{display:flex;gap:8px;align-items:center;font-size:15px}.ds-new{background:#fff;color:#1F4E8C;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px}.ds-muted{color:rgba(255,255,255,.85);font-size:13px}.ds-report h3{margin:0;font-size:20px;font-weight:600}.ds-report p{margin:0;font-size:15px;color:rgba(255,255,255,.85)}.ds-track{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0;font-size:12px;text-align:center}.ds-track li{flex:1;display:grid;justify-items:center;gap:6px;color:rgba(255,255,255,.85)}.ds-track li::before{content:\"\";width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5);box-sizing:border-box}.ds-track li.past::before{background:rgba(255,255,255,.7);border:none}.ds-track li.current{font-weight:700;color:#fff}.ds-track li.current::before{width:26px;height:26px;background:#fff;border:none}.ds-band-action{font-family:Outfit,system-ui,sans-serif;height:48px;border:none;border-radius:14px;background:#fff;color:#1F4E8C;font-size:17px;font-weight:600;cursor:pointer}.ds-band-action:active{opacity:.85}.ds-band-action:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Found-item Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Blurred photo, item type, found location and age; the whole card starts a report.",
+      "html": "<button class=\"ds-found\"><span class=\"ds-photo\"></span><span class=\"ds-found-text\"><strong>Umbrella</strong><span>Library, Level 1</span></span><span class=\"ds-age\">3h ago</span></button>",
+      "css": ".ds-found{font-family:Outfit,system-ui,sans-serif;display:flex;align-items:center;gap:16px;width:100%;max-width:360px;padding:12px;border:none;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(17,28,43,.07);text-align:left;cursor:pointer}.ds-found:active{opacity:.7}.ds-found:focus-visible{outline:2px solid #4D86D6;outline-offset:2px}.ds-photo{width:72px;height:72px;border-radius:14px;background:radial-gradient(circle at 40% 40%,#9C8F86,#C9C2BC);filter:blur(4px)}.ds-found-text{flex:1;display:grid;gap:4px}.ds-found-text strong{font-size:17px;font-weight:600;color:#111C2B}.ds-found-text span{font-size:15px;color:#556274}.ds-age{font-size:13px;color:#556274;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Single-choice category or location filter, starting with All.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Category\"><button class=\"ds-chip\">All</button><button class=\"ds-chip\">Backpack</button><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">Umbrella</button><button class=\"ds-chip\">Wallet</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;overflow-x:auto}.ds-chip{font-family:Outfit,system-ui,sans-serif;height:40px;padding:0 16px;border-radius:999px;border:1px solid #DDE4EE;background:#fff;color:#111C2B;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}.ds-chip:hover{border-color:#B9C7DA}.ds-chip:focus-visible{outline:2px solid #4D86D6;outline-offset:2px}.ds-chip-on{background:#1F4E8C;border-color:#1F4E8C;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Campus Help Desk",
+    "overview": "Reclaim should feel like the Security Department counter on a good day: calm, plain-spoken, and clearly in charge of the process. The person using it has usually just lost something and is anxious. The interface answers one question first, \"where is my item at?\", and gives one clear next step. It stays quiet until there is news, and then it says so plainly. Nothing performs urgency it doesn't have.\n\nThe look is one confident blue (\"Harbour Blue\") over cool, paper-light neutrals, set in Outfit. Colour does the structural work: a solid blue band carries the header and each report's status, while everything else sits on white cards over a faintly blue page. Depth comes from tone, not from stacked shadows. Found items are shown as blurred photos: you can see something was found, but the proof stays with the owner.\n\nThis system is product-wide. The staff & admin dashboard uses the same palette, type and tokens, adapted for denser desktop work. It rejects the generic SaaS indigo/violet gradient look, full-width success-green banners that take over the theme, and listing-board layouts that put found items on show.",
+    "keyCharacteristics": [
+      "One blue (Harbour Blue) for structure, action and focus; status is told by markers and the tracker, not by recolouring whole cards.",
+      "Solid colour bands for \"your situation\" (header, report status); white cards for everything you browse.",
+      "Outfit throughout, on the platform type ramp; weight, not size, does most of the hierarchy work.",
+      "Flat and tonal: one soft ambient shadow on cards, nothing else lifted.",
+      "Disclosure is visible in the design: blurred photos, type and place only."
+    ],
+    "rules": [
+      {
+        "name": "The One Band Rule",
+        "body": "A band is always Harbour Blue, Mist for a neutral wait, or danger red for a failure. Never invent a band colour per status; the headline marker and the tracker carry the state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Green Rule",
+        "body": "Green is earned by exactly one moment, \"Ready to collect\", and it shows as one dot, never a filled card or banner.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same-Colour Trap",
+        "body": "On the blue band, never fill a control with `accent`: in light mode it is identical to the band. Use translucent white (rgba 255,255,255,0.14) or solid white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight-Not-Size Rule",
+        "body": "Hierarchy inside a card comes from weight (600 vs 400) and colour (Ink vs Ink Secondary), not from new sizes. Stay on the seven-step ramp.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tint-Not-Shadow Rule",
+        "body": "To separate a region, change its tone (Surface Muted inside a card, the band above the page) before reaching for a shadow. Never stack shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Harbour Blue (#1F4E8C) for every band and filled action, and translucent white (rgba 255,255,255,0.14) for secondary controls on the band.",
+      "**Do** show found items as blurred photos with type and location only, before verification.",
+      "**Do** keep one filled button per view; use tonal on white and outlined inside Surface Muted boxes.",
+      "**Do** keep text on the seven-step Outfit ramp, and use 600 vs 400 weight for emphasis.",
+      "**Do** honour reduced motion: every transition drops to 0ms.",
+      "**Do** keep every screen calm by default: one headline, one message, one next step per report."
+    ],
+    "donts": [
+      "**Don't** fill a control with `accent` on the band: in light mode it is the band colour (#1F4E8C on #1F4E8C).",
+      "**Don't** use green beyond the single \"Ready to collect\" dot; no green cards or banners.",
+      "**Don't** show colour, brand or distinctive features in found-item text, search or filters.",
+      "**Don't** add shadows beyond the card ambient shadow, or stack elevations.",
+      "**Don't** use generic indigo/violet SaaS gradients or decorative colour per status.",
+      "**Don't** put a chevron on found-item cards; the whole card is the tap target."
+    ]
+  }
+}

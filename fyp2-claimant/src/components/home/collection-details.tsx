@@ -31,12 +31,12 @@ export function CollectionDetails({ point, caseId }: CollectionDetailsProps) {
         </AppText>
       </View>
       <AppText variant="footnote">
-        Bring your student ID and quote case <AppText variant="footnote" style={styles.bold}>#{caseId}</AppText>.
+        Bring your MMU ID and quote case <AppText variant="footnote" style={styles.bold}>#{caseId}</AppText>.
       </AppText>
       <PrimaryButton
         label="Open in Maps"
         icon={Icons.map}
-        variant="tonal"
+        variant="outlined"
         onPress={() => openInGoogleMaps(point.mapsQuery).catch((error) => console.error('Could not open maps', error))}
       />
     </View>

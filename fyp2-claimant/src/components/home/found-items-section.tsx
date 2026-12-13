@@ -1,59 +1,50 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { Card } from '@/components/card';
-import { FoundItemRow } from '@/components/home/found-item-row';
+import { FoundItemList } from '@/components/home/found-item-list';
 import { SectionHeader } from '@/components/home/section-header';
-import { PrimaryButton } from '@/components/primary-button';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import type { FoundItemListing } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 
-const DISCLOSURE_NOTE = 'Verify it’s yours to unlock photos and details.';
+const BROWSE_HINT = 'Think one is yours? Tap it to report it, and we will match and verify it with you.';
 
 type FoundItemsSectionProps = {
   title: string;
   items: FoundItemListing[];
   emptyMessage: string;
+  onSelectItem: (item: FoundItemListing) => void;
+  /** Shown above the list, e.g. why some search words were ignored. */
+  notice?: string;
   onSeeAll?: () => void;
-  onReport?: () => void;
 };
 
-export function FoundItemsSection({ title, items, emptyMessage, onSeeAll, onReport }: FoundItemsSectionProps) {
+export function FoundItemsSection({
+  title,
+  items,
+  emptyMessage,
+  onSelectItem,
+  notice,
+  onSeeAll,
+}: FoundItemsSectionProps) {
   const theme = useTheme();
 
   return (
     <View style={styles.section}>
-      <SectionHeader
-        title={title}
-        subtitle={DISCLOSURE_NOTE}
-        actionLabel={onSeeAll && 'See all'}
-        onAction={onSeeAll}
-      />
-      <Card style={styles.card}>
-        {items.length === 0 ? (
-          <View style={styles.empty}>
-            <AppText variant="subhead" color="textSecondary">
-              {emptyMessage}
-            </AppText>
-            {onReport && <PrimaryButton label="Report a lost item" variant="tonal" onPress={onReport} />}
-          </View>
-        ) : (
-          items.map((item, index) => (
-            <View
-              key={item.id}
-              style={index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border }}>
-              <FoundItemRow item={item} />
-            </View>
-          ))
-        )}
-      </Card>
+      <SectionHeader title={title} subtitle={BROWSE_HINT} actionLabel={onSeeAll && 'See all'} onAction={onSeeAll} />
+      {notice && (
+        <View style={[styles.notice, { backgroundColor: theme.surfaceMuted }]}>
+          <AppText variant="footnote" color="textSecondary">
+            {notice}
+          </AppText>
+        </View>
+      )}
+      <FoundItemList items={items} emptyMessage={emptyMessage} onSelectItem={onSelectItem} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   section: { gap: Spacing.three },
-  card: { paddingVertical: Spacing.two },
-  empty: { gap: Spacing.three, paddingVertical: Spacing.three },
+  notice: { borderRadius: Radius.small, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two },
 });

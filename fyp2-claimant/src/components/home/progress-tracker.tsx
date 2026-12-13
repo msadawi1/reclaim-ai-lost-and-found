@@ -6,8 +6,10 @@ import { Spacing } from '@/constants/theme';
 import { PROGRESS_STEPS } from '@/lib/report-progress';
 
 export type TrackerColors = {
-  /** Current step. */
+  /** Current step's dot. */
   current: string;
+  /** Current step's label; kept separate so a coloured dot never carries low-contrast text. */
+  currentLabel: string;
   /** Completed earlier steps and the line through them: clearly done, but quieter. */
   done: string;
   /** Lines and outlines of steps not reached yet. */
@@ -66,7 +68,7 @@ export function ProgressTracker({ step, colors }: ProgressTrackerProps) {
               style={[
                 styles.label,
                 isCurrent && styles.currentLabel,
-                { color: isCurrent ? colors.current : colors.mutedLabel },
+                { color: isCurrent ? colors.currentLabel : colors.mutedLabel },
               ]}>
               {label}
             </AppText>

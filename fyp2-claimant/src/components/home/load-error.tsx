@@ -7,14 +7,16 @@ import { PrimaryButton } from '@/components/primary-button';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export function LoadError({ onRetry }: { onRetry: () => void }) {
+type LoadErrorProps = { title: string; message: string; onRetry: () => void };
+
+export function LoadError({ title, message, onRetry }: LoadErrorProps) {
   const theme = useTheme();
   return (
     <Card style={styles.card}>
       <Icon name={Icons.offline} size={28} color={theme.textSecondary} />
-      <AppText variant="headline">Could not load your reports</AppText>
+      <AppText variant="headline">{title}</AppText>
       <AppText variant="subhead" color="textSecondary" style={styles.center}>
-        Check your connection and try again. Your reports are safe.
+        {message}
       </AppText>
       <PrimaryButton label="Try again" onPress={onRetry} />
     </Card>

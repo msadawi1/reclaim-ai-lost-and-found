@@ -15,19 +15,22 @@ export type CaseStatus =
   | 'rejected'
   | 'closed';
 
-export type ItemType =
-  | 'backpack'
-  | 'water bottle'
-  | 'umbrella'
-  | 'keys'
-  | 'earphones'
-  | 'laptop'
-  | 'phone'
-  | 'ID card'
-  | 'wallet'
-  | 'glasses'
-  | 'book'
-  | 'other';
+export const ITEM_TYPES = [
+  'backpack',
+  'water bottle',
+  'umbrella',
+  'keys',
+  'earphones',
+  'laptop',
+  'phone',
+  'ID card',
+  'wallet',
+  'glasses',
+  'book',
+  'other',
+] as const;
+
+export type ItemType = (typeof ITEM_TYPES)[number];
 
 export type RecoveryCaseSummary = {
   id: string;
@@ -55,6 +58,19 @@ export type FoundItemListing = {
   id: string;
   itemType: ItemType;
   foundLocation: string;
+  /**
+   * ISO date the item was logged.
+   * TODO(open decision): FR-4 says only item type and found location are exposed;
+   * confirm a found date is acceptable, or update the requirement, before release.
+   */
+  foundAt: string;
+  /**
+   * Photo shown blurred before verification: a remote URL from the API, or a bundled asset in sample data.
+   * TODO(open decision): conflicts with FR-4 and the disclosure rule. A blur done on the device still sends
+   * the full photo to the phone, and even a strong blur reveals colour, which is a hidden proof field.
+   * Before release, update the requirement or serve a server-side blurred copy only.
+   */
+  photo: string | number;
 };
 
 export type ClaimantEventKind = 'matchFound' | 'detailsReleased' | 'readyToCollect' | 'handoverRejected';
@@ -83,4 +99,9 @@ export type HomeData = {
 
 export interface HomeRepository {
   getHome(): Promise<HomeData>;
+}
+
+export interface FoundItemsRepository {
+  /** Every found item a claimant may browse, newest first, disclosure-safe. */
+  listFoundItems(): Promise<FoundItemListing[]>;
 }

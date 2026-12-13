@@ -1,9 +1,17 @@
-import type { ClaimantEvent, LostItemReportSummary } from '@/data/types';
+import type { CaseStatus, ClaimantEvent, LostItemReportSummary } from '@/data/types';
 
-export type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+export type Tone = 'neutral' | 'accent' | 'success' | 'danger';
 
-/** Tracker steps. Both verification and staff direct release pass through "Details released". */
-export const PROGRESS_STEPS = ['Reported', 'Matched', 'Details released', 'Ready to collect'] as const;
+/** Where a card's call to action leads within the report. */
+export type ReportSection = 'matches' | 'verification' | 'details' | 'overview';
+
+export type ReportAction = { label: string; section: ReportSection };
+
+/**
+ * Tracker steps, in claimant language. "Details unlocked" is the claimant-facing
+ * name for the detailsReleased case status (verification or staff direct release).
+ */
+export const PROGRESS_STEPS = ['Reported', 'Matched', 'Details unlocked', 'Ready to collect'] as const;
 
 export type ReportProgress = {
   /** Short status for screen readers. */
@@ -14,7 +22,7 @@ export type ReportProgress = {
   tone: Tone;
   /** Index into PROGRESS_STEPS of the last completed step. */
   step: number;
-  actionLabel?: string;
+  action?: ReportAction;
   readyToCollect: boolean;
   /** Milestone marker shown before the headline. */
   marker?: 'match' | 'ready';
@@ -35,25 +43,25 @@ export function describeReport(report: LostItemReportSummary): ReportProgress {
         message: 'Finish verification to unlock the details.',
         tone: 'accent',
         step: 1,
-        actionLabel: 'Continue verification',
+        action: { label: 'Continue verification', section: 'verification' },
         readyToCollect: false,
       };
     case 'detailsReleased':
       return {
-        label: 'Details released',
+        label: 'Details unlocked',
         headline: 'Details unlocked',
         message: 'Check them and confirm the item is yours.',
         tone: 'accent',
         step: 2,
-        actionLabel: 'Review details',
+        action: { label: 'Review details', section: 'details' },
         readyToCollect: false,
       };
     case 'awaitingStaffReview':
       return {
         label: 'Waiting for staff review',
-        headline: 'Nearly back with you',
-        message: 'Security staff are reviewing your claim. We will email you.',
-        tone: 'warning',
+        headline: 'Security is reviewing your claim',
+        message: 'Nothing to do for now. We will email you when they decide.',
+        tone: 'neutral',
         step: 2,
         readyToCollect: false,
       };
@@ -74,7 +82,7 @@ export function describeReport(report: LostItemReportSummary): ReportProgress {
         message: 'Open the report to see what happens next.',
         tone: 'danger',
         step: 2,
-        actionLabel: 'View report',
+        action: { label: 'View report', section: 'overview' },
         readyToCollect: false,
       };
     case 'verificationFailed':
@@ -84,7 +92,7 @@ export function describeReport(report: LostItemReportSummary): ReportProgress {
         message: 'That match did not pass verification. We keep looking for others.',
         tone: 'neutral',
         step: 0,
-        actionLabel: 'View report',
+        action: { label: 'View report', section: 'overview' },
         readyToCollect: false,
       };
     case 'claimantDeclined':
@@ -100,7 +108,7 @@ export function describeReport(report: LostItemReportSummary): ReportProgress {
       message: 'Verify it’s yours to unlock photos and details.',
       tone: 'accent',
       step: 1,
-      actionLabel: 'Review matches',
+      action: { label: 'Review matches', section: 'matches' },
       readyToCollect: false,
       marker: 'match',
     };
@@ -117,4 +125,26 @@ export function describeReport(report: LostItemReportSummary): ReportProgress {
 
 export function unreadReportIds(events: ClaimantEvent[]): Set<string> {
   return new Set(events.filter((e) => !e.read).map((e) => e.reportId));
+}
+
+/** Most urgent first: what the claimant can act on now leads the home screen. */
+const CASE_URGENCY: Partial<Record<CaseStatus, number>> = {
+  approved: 0,
+  detailsReleased: 1,
+  verificationPending: 2,
+  rejected: 4,
+  awaitingStaffReview: 5,
+  verificationFailed: 6,
+};
+const MATCHED_URGENCY = 3;
+const SEARCHING_URGENCY = 7;
+
+function urgencyOf(report: LostItemReportSummary): number {
+  const caseUrgency = report.activeCase && CASE_URGENCY[report.activeCase.status];
+  if (caseUrgency !== undefined) return caseUrgency;
+  return report.status === 'matched' && report.matchCount > 0 ? MATCHED_URGENCY : SEARCHING_URGENCY;
+}
+
+export function sortByUrgency(reports: LostItemReportSummary[]): LostItemReportSummary[] {
+  return [...reports].sort((a, b) => urgencyOf(a) - urgencyOf(b));
 }

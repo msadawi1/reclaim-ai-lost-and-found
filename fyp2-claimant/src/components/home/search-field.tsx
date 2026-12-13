@@ -12,6 +12,7 @@ import Animated, {
 import { AppText } from '@/components/app-text';
 import { Icon, Icons } from '@/components/icon';
 import { Radius, Spacing, Type } from '@/constants/theme';
+import { useFontStyle } from '@/hooks/use-font-style';
 import { useTheme } from '@/hooks/use-theme';
 import { useTypewriter } from '@/hooks/use-typewriter';
 
@@ -29,10 +30,12 @@ type SearchFieldProps = {
   onCancel: () => void;
 };
 
+/** Sits on the home header band, so its Cancel is drawn for that surface. */
 export function SearchField({ value, active, onChangeText, onFocus, onCancel }: SearchFieldProps) {
   const theme = useTheme();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const reduceMotion = useReducedMotion();
+  const inputFont = useFontStyle(Type.body.fontWeight);
 
   const idle = !active && value.length === 0;
   const typed = useTypewriter(EXAMPLES, idle && !reduceMotion);
@@ -44,8 +47,8 @@ export function SearchField({ value, active, onChangeText, onFocus, onCancel }: 
   }, [active, progress, reduceMotion]);
 
   const fieldStyle = useAnimatedStyle(() => ({
-    borderColor: interpolateColor(progress.value, [0, 1], [theme.border, theme.accent]),
-    boxShadow: `0 0 0 ${progress.value * 4}px ${theme.accentSoft}`,
+    // Unfocused the border matches the fill (no visible edge); focused it is a crisp accent line.
+    borderColor: interpolateColor(progress.value, [0, 1], [theme.surface, theme.focusOnBand]),
   }));
   const cancelStyle = useAnimatedStyle(() => ({
     width: progress.value * CANCEL_WIDTH,
@@ -60,7 +63,7 @@ export function SearchField({ value, active, onChangeText, onFocus, onCancel }: 
   return (
     <View style={styles.row}>
       <Animated.View style={[styles.field, { backgroundColor: theme.surface }, fieldStyle]}>
-        <Icon name={Icons.search} size={18} color={active ? theme.accent : theme.textSecondary} />
+        <Icon name={Icons.search} size={22} color={active ? theme.accent : theme.textSecondary} />
         <TextInput
           ref={inputRef}
           value={value}
@@ -71,7 +74,7 @@ export function SearchField({ value, active, onChangeText, onFocus, onCancel }: 
           accessibilityLabel="Search found items by item type or found location"
           returnKeyType="search"
           autoCorrect={false}
-          style={[styles.input, { color: theme.text }]}
+          style={[styles.input, { color: theme.text }, inputFont]}
         />
         {value.length > 0 && (
           <Pressable
@@ -85,7 +88,7 @@ export function SearchField({ value, active, onChangeText, onFocus, onCancel }: 
       </Animated.View>
       <Animated.View style={[styles.cancelWrap, cancelStyle]} pointerEvents={active ? 'auto' : 'none'}>
         <Pressable accessibilityRole="button" hitSlop={8} onPress={cancel} style={styles.cancel}>
-          <AppText variant="body" color="accentText" style={styles.cancelLabel} numberOfLines={1}>
+          <AppText variant="body" color="onBand" style={styles.cancelLabel} numberOfLines={1}>
             Cancel
           </AppText>
         </Pressable>
@@ -99,7 +102,7 @@ const styles = StyleSheet.create({
   field: {
     flex: 1,
     minHeight: 48,
-    borderWidth: 1.5,
+    borderWidth: 2,
     borderRadius: Radius.medium,
     flexDirection: 'row',
     alignItems: 'center',

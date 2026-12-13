@@ -1,3 +1,4 @@
+import { SAMPLE_FOUND_ITEMS } from '@/data/sample-found-items-repository';
 import type { HomeData, HomeRepository } from '@/data/types';
 
 /**
@@ -10,6 +11,7 @@ type SampleScenario = 'active' | 'firstRun' | 'error';
 const SAMPLE_SCENARIO = 'active' as SampleScenario;
 
 const SAMPLE_LATENCY_MS = 700;
+const RECENT_LIMIT = 6;
 
 const activeHome: HomeData = {
   claimantFirstName: 'Aisyah',
@@ -40,14 +42,7 @@ const activeHome: HomeData = {
     { id: 'E-2', kind: 'readyToCollect', reportId: 'R-24790', read: false },
     { id: 'E-1', kind: 'matchFound', reportId: 'R-24790', read: true },
   ],
-  recentlyFound: [
-    { id: 'F-512', itemType: 'umbrella', foundLocation: 'Library, Level 1' },
-    { id: 'F-511', itemType: 'earphones', foundLocation: 'Lecture hall block' },
-    { id: 'F-509', itemType: 'ID card', foundLocation: 'Student centre' },
-    { id: 'F-508', itemType: 'keys', foundLocation: 'FCI building' },
-    { id: 'F-506', itemType: 'laptop', foundLocation: 'Library, Level 2' },
-    { id: 'F-503', itemType: 'wallet', foundLocation: 'Main cafeteria' },
-  ],
+  recentlyFound: SAMPLE_FOUND_ITEMS.slice(0, RECENT_LIMIT),
   collectionPoint: {
     name: 'Security Department',
     hours: 'Mon–Fri, 8:30 AM – 5:30 PM',

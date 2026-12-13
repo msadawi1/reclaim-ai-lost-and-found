@@ -1,12 +1,9 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
-import { useHomeData } from '@/data/use-home-data';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function TabsLayout() {
   const theme = useTheme();
-  // Shares the cached home query; no extra request.
-  const unreadCount = useHomeData().data?.events.filter((e) => !e.read).length ?? 0;
 
   return (
     <NativeTabs
@@ -27,10 +24,9 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Label>Report</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="plus.circle.fill" md="add_circle" />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="inbox">
-        <NativeTabs.Trigger.Label>Inbox</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'tray', selected: 'tray.fill' }} md="inbox" />
-        <NativeTabs.Trigger.Badge hidden={unreadCount === 0}>{String(unreadCount)}</NativeTabs.Trigger.Badge>
+      <NativeTabs.Trigger name="activity">
+        <NativeTabs.Trigger.Label>Activity</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="clock.arrow.circlepath" md="history" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
         <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
