@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Users\\Moham\\Documents\\fyp1-report\\Template"
+    ],
+    "allow": [
+      "Read(//c/Users/Moham/Documents/fyp1-report/Template/**)"
+    ],
+    "deny": [
+      "Edit(//c/Users/Moham/Documents/fyp1-report/Template/**)"
+    ]
+  }
+}
