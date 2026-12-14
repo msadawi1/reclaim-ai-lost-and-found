@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { BandControlAlpha, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { withAlpha } from '@/lib/with-alpha';
 
 type QuickActionsProps = {
   onLost: () => void;
@@ -25,7 +26,10 @@ function QuickAction({ label, onPress }: { label: string; onPress: () => void })
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.action, { opacity: pressed ? 0.7 : 1 }]}>
+      style={({ pressed }) => [
+        styles.action,
+        { backgroundColor: withAlpha(theme.onBand, BandControlAlpha), opacity: pressed ? 0.7 : 1 },
+      ]}>
       <AppText variant="subhead" numberOfLines={2} style={[styles.label, { color: theme.onBand }]}>
         {label}
       </AppText>
@@ -43,7 +47,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.three,
     borderRadius: Radius.medium,
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
   },
   label: { fontWeight: '600', textAlign: 'center' },
 });

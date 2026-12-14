@@ -6,7 +6,7 @@ import { useTheme } from '@/hooks/use-theme';
 /** Hand-drawn style magnifying glass for empty search results. Decorative. */
 export function NoResultsIllustration({ size = 200 }: { size?: number }) {
   const theme = useTheme();
-  const ink = theme.accent;
+  const ink = theme.accentText;
 
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

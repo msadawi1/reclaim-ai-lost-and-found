@@ -63,7 +63,7 @@ export function SearchField({ value, active, onChangeText, onFocus, onCancel }: 
   return (
     <View style={styles.row}>
       <Animated.View style={[styles.field, { backgroundColor: theme.surface }, fieldStyle]}>
-        <Icon name={Icons.search} size={22} color={active ? theme.accent : theme.textSecondary} />
+        <Icon name={Icons.search} size={22} color={active ? theme.accentText : theme.textSecondary} />
         <TextInput
           ref={inputRef}
           value={value}

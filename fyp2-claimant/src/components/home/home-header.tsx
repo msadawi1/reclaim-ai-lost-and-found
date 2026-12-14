@@ -13,8 +13,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { Icon, Icons } from '@/components/icon';
-import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { BandControlAlpha, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { withAlpha } from '@/lib/with-alpha';
 
 const INBOX_SIZE = 44;
 const INBOX_SLOT = INBOX_SIZE + Spacing.three;
@@ -65,11 +66,14 @@ export function HomeHeader({ unreadCount, onInbox, searching, children, actions 
             accessibilityRole="button"
             accessibilityLabel={inboxLabel}
             onPress={onInbox}
-            style={({ pressed }) => [styles.inbox, { opacity: pressed ? 0.7 : 1 }]}>
-            <Icon name={Icons.inbox} size={20} color={theme.onBand} />
+            style={({ pressed }) => [
+              styles.inbox,
+              { backgroundColor: withAlpha(theme.onBand, BandControlAlpha), opacity: pressed ? 0.7 : 1 },
+            ]}>
+            <Icon name={Icons.bell} size={20} color={theme.onBand} />
             {unreadCount > 0 && (
               <View style={[styles.badge, { backgroundColor: theme.bandDanger, borderColor: theme.band }]}>
-                <AppText variant="caption" style={[styles.badgeText, { color: theme.onBand }]}>
+                <AppText variant="caption" style={[styles.badgeText, { color: theme.onBandDanger }]}>
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </AppText>
               </View>
@@ -117,7 +121,6 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
   },
   badge: {
     position: 'absolute',

@@ -2,59 +2,68 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+/**
+ * "Ocean Orchid": Ocean blue (#034EA2) carries the band and structure; orchid (#EC51C7, a hand-tuned
+ * complement) carries actions. Tints and text were calculated from those two colours (OKLCH) and baked in.
+ */
 export const Colors = {
   light: {
-    background: '#F4F7FB',
+    background: '#F3F7FC',
     surface: '#FFFFFF',
-    surfaceMuted: '#EBF0F7',
-    text: '#111C2B',
-    textSecondary: '#556274',
-    border: '#DDE4EE',
-    accent: '#1F4E8C',
-    onAccent: '#FFFFFF',
-    accentSoft: '#E2EBF7',
-    accentText: '#1F4E8C',
+    surfaceMuted: '#EAF0FA',
+    text: '#0D1C30',
+    textSecondary: '#51627A',
+    border: '#DBE5F2',
+    /** Fill for filled buttons and selected chips. */
+    accent: '#EC51C7',
+    onAccent: '#35182D',
+    accentSoft: '#FFEAFC',
+    /** Orchid for text and icons on light surfaces; the fill colour itself is too light to read there. */
+    accentText: '#C221A1',
     success: '#15803D',
     successSoft: '#DCFCE7',
     warning: '#B45309',
     warningSoft: '#FEF3C7',
     danger: '#B91C1C',
     dangerSoft: '#FEE2E2',
-    skeleton: '#DDE4EE',
-    shadow: 'rgba(17, 28, 43, 0.07)',
-    band: '#1F4E8C',
+    skeleton: '#DBE5F2',
+    shadow: 'rgba(13, 28, 48, 0.07)',
+    band: '#034EA2',
     /** Focus outline for controls on the band: distinct from both the band and the control fill. */
-    focusOnBand: '#4D86D6',
+    focusOnBand: '#5A9CF7',
     bandDanger: '#B91C1C',
+    /** Label on the danger band. */
+    onBandDanger: '#FFFFFF',
     onBand: '#FFFFFF',
     onBandMuted: 'rgba(255, 255, 255, 0.85)',
-    onBandSuccess: '#4ADE80',
+    onBandSuccess: '#22C55E',
   },
   dark: {
-    background: '#0A111C',
-    surface: '#121B29',
-    surfaceMuted: '#1A2536',
-    text: '#EEF3F9',
-    textSecondary: '#A0AEC2',
-    border: '#263347',
-    accent: '#4D86D6',
-    onAccent: '#FFFFFF',
-    accentSoft: '#17294A',
-    accentText: '#A9C8F2',
+    background: '#071220',
+    surface: '#0E1C2E',
+    surfaceMuted: '#16263C',
+    text: '#EDF3FB',
+    textSecondary: '#9BAEC9',
+    border: '#21344E',
+    accent: '#EC51C7',
+    onAccent: '#35182D',
+    accentSoft: '#661954',
+    accentText: '#FF69DE',
     success: '#4ADE80',
     successSoft: '#14301F',
     warning: '#FBBF24',
     warningSoft: '#3A2A0C',
     danger: '#F87171',
     dangerSoft: '#3B1717',
-    skeleton: '#263347',
+    skeleton: '#21344E',
     shadow: 'rgba(0, 0, 0, 0.35)',
-    band: '#1D4479',
-    focusOnBand: '#74A3E5',
+    band: '#034EA2',
+    focusOnBand: '#60A2FE',
     bandDanger: '#991B1B',
+    onBandDanger: '#FFFFFF',
     onBand: '#FFFFFF',
     onBandMuted: 'rgba(255, 255, 255, 0.85)',
-    onBandSuccess: '#4ADE80',
+    onBandSuccess: '#22C55E',
   },
 } as const;
 
@@ -93,3 +102,6 @@ export const Type = {
 export const BottomTabInset = Platform.select({ ios: 0, android: 80, default: 88 });
 
 export const MaxContentWidth = 640;
+
+/** Secondary controls on the band are a faint wash of the band's label colour (onBand). */
+export const BandControlAlpha = 0.14;

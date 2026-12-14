@@ -9,6 +9,7 @@ import { Radius, Spacing, type ThemeColors } from '@/constants/theme';
 import type { CollectionPoint, LostItemReportSummary } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 import { describeReport, type ReportSection, type Tone } from '@/lib/report-progress';
+import { withAlpha } from '@/lib/with-alpha';
 
 type BandStyle = {
   background: string;
@@ -20,19 +21,20 @@ type BandStyle = {
 };
 
 function bandFor(tone: Tone, theme: ThemeColors): BandStyle {
-  const solid = (background: string): BandStyle => ({
+  // `label` is the text colour that reads on this band: it follows the band, so it may be white or ink.
+  const solid = (background: string, label: string): BandStyle => ({
     background,
-    title: theme.onBand,
-    body: theme.onBandMuted,
-    button: theme.onBand,
+    title: label,
+    body: withAlpha(label, 0.85),
+    button: label,
     buttonText: background,
     tracker: {
-      current: theme.onBand,
-      currentLabel: theme.onBand,
-      done: 'rgba(255,255,255,0.7)',
-      todo: 'rgba(255,255,255,0.5)',
+      current: label,
+      currentLabel: label,
+      done: withAlpha(label, 0.7),
+      todo: withAlpha(label, 0.5),
       check: background,
-      mutedLabel: theme.onBandMuted,
+      mutedLabel: withAlpha(label, 0.85),
     },
   });
 
@@ -40,9 +42,9 @@ function bandFor(tone: Tone, theme: ThemeColors): BandStyle {
   switch (tone) {
     case 'accent':
     case 'success':
-      return solid(theme.band);
+      return solid(theme.band, theme.onBand);
     case 'danger':
-      return solid(theme.bandDanger);
+      return solid(theme.bandDanger, theme.onBandDanger);
     case 'neutral':
       return {
         background: theme.accentSoft,

@@ -33,7 +33,7 @@ export const Icons = {
   alert: { ios: 'exclamationmark.triangle', android: 'error' },
   check: { ios: 'checkmark', android: 'check' },
   sparkle: { ios: 'sparkles', android: 'auto_awesome' },
-  inbox: { ios: 'tray', android: 'inbox' },
+  bell: { ios: 'bell', android: 'notifications' },
   palette: { ios: 'paintpalette', android: 'palette' },
   collect: { ios: 'shippingbox.fill', android: 'package_2' },
 } satisfies Record<string, IconName>;

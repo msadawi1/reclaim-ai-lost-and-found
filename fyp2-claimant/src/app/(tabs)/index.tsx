@@ -70,7 +70,7 @@ export default function HomeScreen() {
             refreshing={isRefreshing}
             onRefresh={() => void home.refetch()}
             tintColor={theme.onBand}
-            colors={[theme.accent]}
+            colors={[theme.accentText]}
           />
         }>
         <HomeHeader

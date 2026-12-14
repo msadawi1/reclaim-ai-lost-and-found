@@ -2,28 +2,29 @@
 name: Reclaim
 description: Campus lost-and-found for MMU Cyberjaya, where ownership is proven before anything is shown.
 colors:
-  harbour-blue: "#1F4E8C"
-  harbour-blue-dark: "#4D86D6"
-  band-dark: "#1D4479"
-  focus-on-band: "#4D86D6"
-  focus-on-band-dark: "#74A3E5"
-  mist: "#E2EBF7"
-  mist-dark: "#17294A"
-  mist-text-dark: "#A9C8F2"
-  paper: "#F4F7FB"
-  paper-dark: "#0A111C"
+  ocean: "#034EA2"
+  focus-on-band: "#5A9CF7"
+  focus-on-band-dark: "#60A2FE"
+  orchid: "#EC51C7"
+  on-orchid: "#35182D"
+  orchid-text: "#C221A1"
+  orchid-text-dark: "#FF69DE"
+  orchid-soft: "#FFEAFC"
+  orchid-soft-dark: "#661954"
+  paper: "#F3F7FC"
+  paper-dark: "#071220"
   surface: "#FFFFFF"
-  surface-dark: "#121B29"
-  surface-muted: "#EBF0F7"
-  surface-muted-dark: "#1A2536"
-  ink: "#111C2B"
-  ink-dark: "#EEF3F9"
-  ink-secondary: "#556274"
-  ink-secondary-dark: "#A0AEC2"
-  hairline: "#DDE4EE"
-  hairline-dark: "#263347"
+  surface-dark: "#0E1C2E"
+  surface-muted: "#EAF0FA"
+  surface-muted-dark: "#16263C"
+  ink: "#0D1C30"
+  ink-dark: "#EDF3FB"
+  ink-secondary: "#51627A"
+  ink-secondary-dark: "#9BAEC9"
+  hairline: "#DBE5F2"
+  hairline-dark: "#21344E"
   on-band: "#FFFFFF"
-  ready-green: "#4ADE80"
+  ready-green: "#22C55E"
   success: "#15803D"
   success-soft: "#DCFCE7"
   warning: "#B45309"
@@ -82,22 +83,22 @@ spacing:
   eight: "32px"
 components:
   button-filled:
-    backgroundColor: "{colors.harbour-blue}"
-    textColor: "{colors.on-band}"
+    backgroundColor: "{colors.orchid}"
+    textColor: "{colors.on-orchid}"
     typography: "{typography.headline}"
     rounded: "{rounded.medium}"
     height: "50px"
     padding: "0 20px"
   button-tonal:
-    backgroundColor: "{colors.mist}"
-    textColor: "{colors.harbour-blue}"
+    backgroundColor: "{colors.orchid-soft}"
+    textColor: "{colors.orchid-text}"
     typography: "{typography.headline}"
     rounded: "{rounded.medium}"
     height: "50px"
     padding: "0 20px"
   button-outlined:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.harbour-blue}"
+    textColor: "{colors.orchid-text}"
     rounded: "{rounded.medium}"
     height: "50px"
     padding: "0 20px"
@@ -106,7 +107,7 @@ components:
     rounded: "{rounded.large}"
     padding: "16px"
   status-band:
-    backgroundColor: "{colors.harbour-blue}"
+    backgroundColor: "{colors.ocean}"
     textColor: "{colors.on-band}"
     padding: "20px"
   search-field:
@@ -129,8 +130,8 @@ components:
     height: "40px"
     padding: "0 16px"
   chip-selected:
-    backgroundColor: "{colors.harbour-blue}"
-    textColor: "{colors.on-band}"
+    backgroundColor: "{colors.orchid}"
+    textColor: "{colors.on-orchid}"
 ---
 
 # Design System: Reclaim
@@ -141,12 +142,12 @@ components:
 
 Reclaim should feel like the Security Department counter on a good day: calm, plain-spoken, and clearly in charge of the process. The person using it has usually just lost something and is anxious. The interface answers one question first, "where is my item at?", and gives one clear next step. It stays quiet until there is news, and then it says so plainly. Nothing performs urgency it doesn't have.
 
-The look is one confident blue ("Harbour Blue") over cool, paper-light neutrals, set in Outfit. Colour does the structural work: a solid blue band carries the header and each report's status, while everything else sits on white cards over a faintly blue page. Depth comes from tone, not from stacked shadows. Found items are shown as blurred photos: you can see something was found, but the proof stays with the owner.
+The look is "Ocean Orchid": one confident blue ("Ocean") for structure and one bright orchid for action, over cool, paper-light neutrals, set in Outfit. Colour does the structural work: a solid blue band carries the header and each report's status, while everything else sits on white cards over a faintly blue page. Orchid marks what you can do: the main button, the selected chip, links and active icons. Depth comes from tone, not from stacked shadows. Found items are shown as blurred photos: you can see something was found, but the proof stays with the owner.
 
 This system is product-wide. The staff & admin dashboard uses the same palette, type and tokens, adapted for denser desktop work. It rejects the generic SaaS indigo/violet gradient look, full-width success-green banners that take over the theme, and listing-board layouts that put found items on show.
 
 **Key Characteristics:**
-- One blue (Harbour Blue) for structure, action and focus; status is told by markers and the tracker, not by recolouring whole cards.
+- Ocean blue for structure (bands, focus); Orchid for action (filled buttons, selected chips, links, active icons). Status is told by markers and the tracker, not by recolouring whole cards.
 - Solid colour bands for "your situation" (header, report status); white cards for everything you browse.
 - Outfit throughout, on the platform type ramp; weight, not size, does most of the hierarchy work.
 - Flat and tonal: one soft ambient shadow on cards, nothing else lifted.
@@ -154,30 +155,36 @@ This system is product-wide. The staff & admin dashboard uses the same palette, 
 
 ## Colors
 
-One saturated blue on cool, blue-tinted neutrals; semantic colours appear only as small markers.
+One saturated blue for structure and one orchid complement for action, on cool, blue-tinted neutrals; semantic colours appear only as small markers. Tints and text were calculated from the two colours in OKLCH, so every neutral carries a hint of Ocean.
 
 ### Primary
-- **Harbour Blue** (#1F4E8C light; #4D86D6 as the dark-mode accent, #1D4479 as the dark-mode band): the header band, report status bands, filled buttons, selected chips, links and icons. In light mode the band and accent are the same colour, so anything filled with the accent disappears on the band.
-- **Mist** (#E2EBF7 / #17294A): soft accent fill for tonal buttons, the "neutral" report band, illustration backdrops and the tab indicator. Its text pair is Harbour Blue (light) or #A9C8F2 (dark).
-- **Focus on Band** (#4D86D6 / #74A3E5): the focus outline for controls that sit on the blue band, picked to differ from both the band and the white field.
+- **Ocean** (#034EA2, both modes): the header band and report status bands. Labels on it are white.
+- **Focus on Band** (#5A9CF7 / #60A2FE): the focus outline for controls that sit on the blue band, picked to stand out from both the band and the white field.
+
+### Secondary
+- **Orchid** (#EC51C7, both modes): the fill for filled buttons, selected chips and the current tracker dot on the neutral band. Its label is **On Orchid** (#35182D), a soft, orchid-tinted near-black; white does not read on it.
+- **Orchid Text** (#C221A1 / #FF69DE): orchid for text and icons on light or dark surfaces (links, tonal and outlined button labels, the tab bar, spinners, the active search glyph, the empty-search illustration). Orchid itself is too light to read as text on white.
+- **Orchid Soft** (#FFEAFC / #661954): soft fill for tonal buttons, the "neutral" report band, step numbers, illustration backdrops and the tab indicator.
 
 ### Neutral
-- **Paper** (#F4F7FB / #0A111C): the page background.
-- **Surface** (#FFFFFF / #121B29): cards, the search field, outlined buttons, unselected chips.
-- **Surface Muted** (#EBF0F7 / #1A2536): grouped details inside a card (collection point) and notices.
-- **Ink** (#111C2B / #EEF3F9) and **Ink Secondary** (#556274 / #A0AEC2): primary and supporting text.
-- **Hairline** (#DDE4EE / #263347): borders, chip outlines, skeletons.
+- **Paper** (#F3F7FC / #071220): the page background.
+- **Surface** (#FFFFFF / #0E1C2E): cards, the search field, outlined buttons, unselected chips.
+- **Surface Muted** (#EAF0FA / #16263C): grouped details inside a card (collection point) and notices.
+- **Ink** (#0D1C30 / #EDF3FB) and **Ink Secondary** (#51627A / #9BAEC9): primary and supporting text.
+- **Hairline** (#DBE5F2 / #21344E): borders, chip outlines, skeletons.
 
 ### Semantic
-- **Ready Green** (#4ADE80): only the final "Ready to collect" tracker dot on a blue band.
-- **Success / Warning / Danger** (#15803D, #B45309, #B91C1C with soft fills): inline status where needed. A rejected or failed case uses the danger band (#B91C1C / #991B1B) in place of Harbour Blue.
+- **Ready Green** (#22C55E): only the final "Ready to collect" tracker dot on a blue band.
+- **Success / Warning / Danger** (#15803D, #B45309, #B91C1C with soft fills): inline status where needed. A rejected or failed case uses the danger band (#B91C1C / #991B1B, always with a white label) in place of Ocean.
 
 ### Named Rules
-**The One Band Rule.** A band is always Harbour Blue, Mist for a neutral wait, or danger red for a failure. Never invent a band colour per status; the headline marker and the tracker carry the state.
+**The One Band Rule.** A band is always Ocean, Orchid Soft for a neutral wait, or danger red for a failure. Never invent a band colour per status; the headline marker and the tracker carry the state.
+
+**The Blue Holds, Orchid Acts Rule.** Ocean carries structure and is never used for a button; Orchid marks actions and selection and never fills a band. If an element is something you can tap to move forward, it is orchid; if it tells you where you are, it is blue.
 
 **The Earned Green Rule.** Green is earned by exactly one moment, "Ready to collect", and it shows as one dot, never a filled card or banner.
 
-**The Same-Colour Trap.** On the blue band, never fill a control with `accent`: in light mode it is identical to the band. Use translucent white (rgba 255,255,255,0.14) or solid white.
+**The Band Wash Rule.** Secondary controls on the band (quick actions, the inbox button) are a 14% wash of the band's label colour (white), never an Orchid fill.
 
 ## Typography
 
@@ -203,8 +210,8 @@ A single centred column, max 640px wide, with 20px side margins. Spacing follows
 Mostly flat and tonal. Depth comes from the band versus the page, and from white cards on the Paper background.
 
 **Shadow Vocabulary**
-- **Card ambient** (`0 2px 10px rgba(17, 28, 43, 0.07)`; dark `rgba(0, 0, 0, 0.35)`): every card. The only resting shadow.
-- **Floating control** (`0 4px 12px rgba(0, 0, 0, 0.25)`): the dev-only Theme Lab button. Not for product UI.
+- **Card ambient** (`0 2px 10px rgba(13, 28, 48, 0.07)`; dark `rgba(0, 0, 0, 0.35)`): every card. The only resting shadow.
+- **Floating control** (`0 4px 12px rgba(0, 0, 0, 0.25)`): the dev-only Live settings button. Not for product UI.
 
 **The Tint-Not-Shadow Rule.** To separate a region, change its tone (Surface Muted inside a card, the band above the page) before reaching for a shadow. Never stack shadows.
 
@@ -216,9 +223,9 @@ Soft, rounded rectangles. Cards are 18px; buttons, the search field, quick actio
 
 ### Buttons
 Calm, full-width, 50px tall, 14px radius, Headline label with an optional 18px icon.
-- **Filled** (Harbour Blue, white label): the one main action in a view ("Report a lost item", "Try again").
-- **Tonal** (Mist, Harbour Blue label): secondary actions on white ("Clear filters").
-- **Outlined** (Surface, 1px Hairline, Harbour Blue label at 500): quiet actions inside a tinted box ("Open in Maps"). Use this because Mist would vanish on Surface Muted.
+- **Filled** (Orchid, On Orchid label): the one main action in a view ("Report a lost item", "Try again").
+- **Tonal** (Orchid Soft, Orchid Text label): secondary actions on white ("Clear filters").
+- **Outlined** (Surface, 1px Hairline, Orchid Text label at 500): quiet actions inside a tinted box ("Open in Maps"). Use this because Orchid Soft would fight Surface Muted.
 - Pressed: opacity 0.85 and an Android ripple.
 
 ### Search field
@@ -237,15 +244,16 @@ Four steps: Reported, Matched, Details unlocked, Ready to collect. Past steps ar
 A white card per item, 12px apart: a 72px blurred photo (14px radius, blur 14), then item type (Headline) and found location (Subhead with a location glyph), with the found time vertically centred on the right ("3h ago", tabular figures). There is no chevron; the whole card is the button and starts a pre-filled lost-item report.
 
 ### Filter chips
-A labelled row ("Category", "Location") of single-choice pills that scrolls horizontally, starting with "All". 40px tall, 1px Hairline on Surface; selected is Harbour Blue with a white label. Only categories and places with items are offered.
+A labelled row ("Category", "Location") of single-choice pills that scrolls horizontally, starting with "All". 40px tall, 1px Hairline on Surface; selected is Orchid with an On Orchid label. Only categories and places with items are offered.
 
 ### Empty search
-A hand-drawn style SVG magnifier (200px, Mist circle, Harbour Blue outline, offset tint, two sparkles), then a Title "No results for “…”", a tip, and a filled "Report a lost item" button.
+A hand-drawn style SVG magnifier (200px, Orchid Soft circle, Orchid Text outline, offset tint, two sparkles), then a Title "No results for “…”", a tip, and a filled "Report a lost item" button.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Harbour Blue (#1F4E8C) for every band and filled action, and translucent white (rgba 255,255,255,0.14) for secondary controls on the band.
+- **Do** use Ocean (#034EA2) for every band, Orchid (#EC51C7) with an On Orchid (#35182D) label for every filled action, and translucent white (rgba 255,255,255,0.14) for secondary controls on the band.
+- **Do** use Orchid Text (#C221A1 light, #FF69DE dark), not Orchid, for orchid text and icons on surfaces.
 - **Do** show found items as blurred photos with type and location only, before verification.
 - **Do** keep one filled button per view; use tonal on white and outlined inside Surface Muted boxes.
 - **Do** keep text on the seven-step Outfit ramp, and use 600 vs 400 weight for emphasis.
@@ -253,7 +261,8 @@ A hand-drawn style SVG magnifier (200px, Mist circle, Harbour Blue outline, offs
 - **Do** keep every screen calm by default: one headline, one message, one next step per report.
 
 ### Don't:
-- **Don't** fill a control with `accent` on the band: in light mode it is the band colour (#1F4E8C on #1F4E8C).
+- **Don't** put white text on Orchid, or Orchid text on white: both fall below 4.5:1. Use On Orchid and Orchid Text.
+- **Don't** fill a band with Orchid, or a button with Ocean.
 - **Don't** use green beyond the single "Ready to collect" dot; no green cards or banners.
 - **Don't** show colour, brand or distinctive features in found-item text, search or filters.
 - **Don't** add shadows beyond the card ambient shadow, or stack elevations.

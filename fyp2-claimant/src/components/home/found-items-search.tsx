@@ -32,7 +32,7 @@ export function FoundItemsSearch({ query, onSelectItem, onReport }: FoundItemsSe
   if (foundItems.isPending) {
     return (
       <View style={styles.status} accessibilityRole="progressbar" accessibilityLabel="Loading found items">
-        <ActivityIndicator color={theme.accent} />
+        <ActivityIndicator color={theme.accentText} />
       </View>
     );
   }

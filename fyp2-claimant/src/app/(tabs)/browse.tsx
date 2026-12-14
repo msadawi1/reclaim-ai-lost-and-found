@@ -36,7 +36,7 @@ export default function BrowseScreen() {
           </View>
           {foundItems.isPending && (
             <View style={styles.status} accessibilityRole="progressbar" accessibilityLabel="Loading found items">
-              <ActivityIndicator color={theme.accent} />
+              <ActivityIndicator color={theme.accentText} />
             </View>
           )}
           {foundItems.isError && (

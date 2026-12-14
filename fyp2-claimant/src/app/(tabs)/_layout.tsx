@@ -9,8 +9,8 @@ export default function TabsLayout() {
     <NativeTabs
       backgroundColor={theme.surface}
       indicatorColor={theme.accentSoft}
-      tintColor={theme.accent}
-      labelStyle={{ selected: { color: theme.accent } }}>
+      tintColor={theme.accentText}
+      labelStyle={{ selected: { color: theme.accentText } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
