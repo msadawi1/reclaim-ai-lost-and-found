@@ -2,27 +2,100 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Project summary
+
+**Reclaim** is an AI-assisted lost-and-found system for the MMU Cyberjaya campus (final year project). It replaces the manual counter-and-logbook process and tackles a trade-off: publishing found-item photos helps owners, but also helps false claimants.   
+
+1. Security staff log a found item with a photo; AI extracts its attributes and staff review them.
+2. A claimant describes their lost item, and the system ranks likely matches from the text.
+3. The claimant answers questions about hidden attributes. The photo and details stay hidden until they pass.
+4. Staff make the final handover decision.
+
+There are three roles: claimant (mobile app), staff officer and administrator (web dashboard).
+
+- **FYP1 (done):** research, requirements, design and a frontend-only prototype.
+- **FYP2 (current):** build the full working system, evaluate it (matching accuracy, false-claim deterrence, response time, user feedback) and write the final report.
+
 ## Repo layout
 
-- `fyp1-demo/` — **Reclaim** prototype (campus lost-and-found), frontend-only presentation demo. All real code lives here.
-- `fyp2-claimant/` — FYP2 claimant mobile app (React Native). Empty, nothing built yet.
-- `fyp2-staff-admin/` — FYP2 staff & admin dashboard (Next.js). Empty, nothing built yet.
-- `PRODUCT.md` — Impeccable product context for the FYP2 system.
-- `design-inspirations/`, `.impeccable/` — untracked design references / Impeccable tool config, not app code.
+- `backend/` — FYP2 API (FastAPI + PostgreSQL/pgvector). Skeleton: config, DB session and `/health` only; no tables or migrations yet.
+- `fyp2-claimant/` — FYP2 claimant mobile app (Expo / React Native). Home and browse UI on sample data; not connected to the backend.
+- `fyp2-staff-admin/` — FYP2 staff & admin dashboard (Next.js). Planned; folder does not exist yet.
+- `fyp1-demo/` — FYP1 **Reclaim** prototype (campus lost-and-found), frontend-only presentation demo. Secondary evidence for FYP2, not requirements.
+- `STATUS.md` — current FYP2 status, scope, attribute schema and decisions. Source of truth.
+- `PRODUCT.md` — FYP2 product context: terminology, principles, constraints. `STATUS.md` overrides it.
+- `DESIGN.md` — FYP2 design system ("Ocean Orchid"), shared by both FYP2 apps. Does not apply to `fyp1-demo/`.
+- `docs/architecture/` — current system architecture and its decision history (ADRs).
+- `design-inspirations/`, `.impeccable/` — design references / Impeccable tool config, not app code.
+
+## Current status — `STATUS.md`
+
+**At the start of every session, read `STATUS.md` in the repo root.** Make status updates there.
+
+**`STATUS.md` is the source of truth for FYP2.** Where it conflicts with the report, `PRODUCT.md` or any other doc, follow `STATUS.md`. For example, its locked attribute schema makes category and primary/secondary colour public, even though older docs keep colour hidden. Brand, material, size, shape, distinctive marks and the photo stay hidden until verification passes.
+
+## Architecture docs (`docs/architecture/`)
+
+- **`architecture.md` is the current state**, like the codebase. It always describes the whole architecture as it is now. Read it before architectural work, and check its status.
+- **`adr/` is the decision history**, like the commit log. One dated file per decision. Use it to see when and why something changed, not to learn the current design.
+
+When the architecture changes:
+
+1. Add an ADR, `adr/NNN-short-title.md`, copied from `adr/template.md`. Number them in order, starting at `001`.
+2. Edit `architecture.md` in place to match, and update its date. Don't create versioned copies.
+
+Don't rewrite old ADRs. If a decision is reversed, add a new ADR and mark the old one `Superseded by ADR-NNN`. Only the user marks an ADR `Accepted` or changes the architecture's status to verified. Never invent the reasons behind a decision; ask for them.
 
 ## FYP1 report repo — READ ONLY
 
 The FYP1 report lives outside this repo at `C:\Users\Moham\Documents\fyp1-report\Template`. **Read only: never edit, create, delete, or run write commands (git included) there.**
 
-- **At the start of every session, read `STATUS.md` there** — current work status.
 - `paper.qmd` — the actual report.
 - `BACKLOG.md` — tasks still open.
+- `STATUS.md` — old copy, no longer used. Use the one in this repo's root.
+
+## Backend (`backend/`)
+
+Read `backend/README.md` before adding code: it defines the layers and what each may import (`routers → services → repositories → models`). Never return an ORM model from a router. The `clients/` and `tests/` folders it describes don't exist yet, and the repositories folder is currently named `app/repository/`.
+
+Python 3.13, managed with `uv`. Run inside `backend/`:
+
+```
+docker start reclaim-db          # Postgres 19 + pgvector on :5432; does not restart after a reboot
+uv sync                          # install dependencies
+uv run fastapi dev app/main.py   # dev server
+uv run alembic current           # check migration state / DB connection
+```
+
+- Copy `.env.example` to `.env` for `DATABASE_URL`. Never commit `.env`.
+- Keep the Windows `postgresql-x64-15` service stopped; it can clash on port 5432.
+- Import every new model in `app/models/__init__.py`, or Alembic autogenerate won't see it.
+- `init_db()` runs `create_all` on startup, so new tables can appear before Alembic has a migration for them and autogenerate will then miss them.
+
+## Claimant app (`fyp2-claimant/`)
+
+Read `fyp2-claimant/AGENTS.md` first (Expo SDK rules, commands). Run inside `fyp2-claimant/`:
+
+```
+npx expo start
+npx expo lint
+npx tsc --noEmit
+```
+
+- Screens live in `src/app/` (Expo Router). Components, hooks and data stay outside it.
+- Screens get data through TanStack Query hooks over the repository interfaces in `src/data/types.ts`. Replace the `sample-*-repository.ts` implementations to connect the backend; don't fetch in components.
+- `FoundItemListing` deliberately omits hidden fields. Don't add brand, material, size, shape or distinctive marks to it. It also omits colour, which predates the `STATUS.md` schema making colour public. Its `photo` and `foundAt` fields are open decisions marked `TODO` there.
+- `src/theme-lab/` and `src/app/live-settings.tsx` are dev tools, not product features.
+
+## FYP1 demo (`fyp1-demo/`)
+
+Everything below applies only to `fyp1-demo/`.
 
 `fyp1-demo/` has its own `CLAUDE.md` with the hard rules (no invented features, exact terminology, disclosure rule). Read it, then `INIT.md` → `docs/spec-*.md` → `docs/design/DESIGN-BASELINE.md` → `HANDOFF_v2.md` (current state; supersedes `HANDOFF.md`). Spec files live in `fyp1-demo/docs/`, not the project root as `fyp1-demo/CLAUDE.md` implies.
 
 **Conflict to know about:** `fyp1-demo/CLAUDE.md` says pull screens from Figma via MCP. `INIT.md` §3 overrides that: the Figma Make file only exposes its latest version via MCP, so screens are built from `fyp1-demo/docs/design/screens/*.png`, and tokens come from `docs/design/theme.css` unmodified (deep indigo `#1e1b4b`, not literal MMU blue). Don't retry Figma MCP for screens.
 
-## Commands (run inside `fyp1-demo/`)
+### Commands (run inside `fyp1-demo/`)
 
 ```
 npm run dev      # Vite dev server
@@ -34,7 +107,7 @@ No test runner. Verification has been `build` + `lint` clean, plus executing sto
 
 Claude-in-Chrome cannot reach localhost on this machine (org policy) — rendered UI has never been browser-verified; say so rather than claiming visual correctness.
 
-## Architecture
+### Architecture
 
 Stack: React 19 + Vite 8 + TypeScript 6, React Compiler (via `@rolldown/plugin-babel`), Tailwind v4, shadcn/ui on `radix-ui`, `react-router` v8, `zustand`, `react-hook-form`, `sonner`, `motion`. Path alias `@/` → `src/`.
 
