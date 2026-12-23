@@ -1,6 +1,6 @@
 # Reclaim system architecture
 
-- **Date:** 15 Dec 2026
+- **Date:** 23 Dec 2026
 - **Status:** Pending verification
 
 Summarised from the diagram below.
@@ -44,6 +44,8 @@ Summarised from the diagram below.
 - **Only fast-feedback AI work is synchronous.** Cropping, extraction and claimant suggestions run while the user waits. Extraction needs verification; see "Still open".
 - **Matching runs in the background** through one queue and a worker.
 - **AI models sit behind one swappable interface,** so a model or provider can change without affecting the rest of the system.
+- **One backend application, organised by domain and feature,** so each feature can be built and tested end to end. See [ADR-004](adr/004-backend-code-structure.md).
+- **Both apps are organised by feature,** using the backend's domain names. See [ADR-005](adr/005-frontend-code-structure.md).
 - **One database.** PostgreSQL with pgvector stores both records and embeddings.
 - **Hidden fields are protected in the API** through role-based response models, not in the apps.
 - **Verification questions are generated once per item** and stored. Each claimant gets one attempt per item.

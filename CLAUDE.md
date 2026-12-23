@@ -19,13 +19,15 @@ There are three roles: claimant (mobile app), staff officer and administrator (w
 ## Repo layout
 
 - `backend/` — FYP2 API (FastAPI + PostgreSQL/pgvector). Skeleton: config, DB session and `/health` only; no tables or migrations yet.
-- `fyp2-claimant/` — FYP2 claimant mobile app (Expo / React Native). Home and browse UI on sample data; not connected to the backend.
-- `fyp2-staff-admin/` — FYP2 staff & admin dashboard (Next.js). Planned; folder does not exist yet.
+- `claimant-app/` — FYP2 claimant mobile app (Expo / React Native). Home and browse UI on sample data; not connected to the backend.
+- `staff-app/` — FYP2 staff & admin dashboard (Next.js). Not started; the folder is empty.
 - `fyp1-demo/` — FYP1 **Reclaim** prototype (campus lost-and-found), frontend-only presentation demo. Secondary evidence for FYP2, not requirements.
+- `README.md` — project overview and the folder structure principles for the backend and both apps. Read it before adding or moving code.
 - `STATUS.md` — current FYP2 status, scope, attribute schema and decisions. Source of truth.
 - `PRODUCT.md` — FYP2 product context: terminology, principles, constraints. `STATUS.md` overrides it.
 - `DESIGN.md` — FYP2 design system ("Ocean Orchid"), shared by both FYP2 apps. Does not apply to `fyp1-demo/`.
 - `docs/architecture/` — current system architecture and its decision history (ADRs).
+- `docs/domain/` — feature list mapped to the FYP1 requirements (`features.md`) and the Security Department's lost-and-found SOP.
 - `design-inspirations/`, `.impeccable/` — design references / Impeccable tool config, not app code.
 
 ## Current status — `STATUS.md`
@@ -56,7 +58,7 @@ The FYP1 report lives outside this repo at `C:\Users\Moham\Documents\fyp1-report
 
 ## Backend (`backend/`)
 
-Read `backend/README.md` before adding code: it defines the layers and what each may import (`routers → services → repositories → models`). Never return an ORM model from a router. The `clients/` and `tests/` folders it describes don't exist yet, and the repositories folder is currently named `app/repository/`.
+Read `backend/README.md` before adding code: it defines the structure, the layers and what each may import (`router → service → repository → models`). Never return an ORM model from a router. Code is organised by domain (`accounts`, `found_items`, `lost_reports`, `matching`, `claims`), then by feature, with common code in `app/shared/`. The README shows the target layout; the domain folders are still empty. Create a feature folder only when building that feature.
 
 Python 3.13, managed with `uv`. Run inside `backend/`:
 
@@ -69,12 +71,12 @@ uv run alembic current           # check migration state / DB connection
 
 - Copy `.env.example` to `.env` for `DATABASE_URL`. Never commit `.env`.
 - Keep the Windows `postgresql-x64-15` service stopped; it can clash on port 5432.
-- Import every new model in `app/models/__init__.py`, or Alembic autogenerate won't see it.
+- Import every new model in `app/models.py`, or `init_db` and Alembic autogenerate won't see it.
 - `init_db()` runs `create_all` on startup, so new tables can appear before Alembic has a migration for them and autogenerate will then miss them.
 
-## Claimant app (`fyp2-claimant/`)
+## Claimant app (`claimant-app/`)
 
-Read `fyp2-claimant/AGENTS.md` first (Expo SDK rules, commands). Run inside `fyp2-claimant/`:
+Read `claimant-app/AGENTS.md` first (Expo SDK rules, commands). Run inside `claimant-app/`:
 
 ```
 npx expo start
@@ -82,9 +84,9 @@ npx expo lint
 npx tsc --noEmit
 ```
 
-- Screens live in `src/app/` (Expo Router). Components, hooks and data stay outside it.
-- Screens get data through TanStack Query hooks over the repository interfaces in `src/data/types.ts`. Replace the `sample-*-repository.ts` implementations to connect the backend; don't fetch in components.
-- `FoundItemListing` deliberately omits hidden fields. Don't add brand, material, size, shape or distinctive marks to it. It also omits colour, which predates the `STATUS.md` schema making colour public. Its `photo` and `foundAt` fields are open decisions marked `TODO` there.
+- Structure (see the root `README.md`): `src/app/` for routes, `src/features/<domain>/<feature>/` for everything a feature owns, `src/shared/` for what several features use. Imports go `app → features → shared`; features never import each other, and outside code imports only a feature's `index.ts`.
+- Screens get data through TanStack Query hooks over the repository interface in each feature's `api.ts`. Replace the sample implementation there to connect the backend; don't fetch in components.
+- `FoundItemListing` (`src/shared/schemas/found-item.ts`) deliberately omits hidden fields. Don't add brand, material, size, shape or distinctive marks to it. It also omits colour, which predates the `STATUS.md` schema making colour public. Its `photo` and `foundAt` fields are open decisions marked `TODO` there.
 - `src/theme-lab/` and `src/app/live-settings.tsx` are dev tools, not product features.
 
 ## FYP1 demo (`fyp1-demo/`)

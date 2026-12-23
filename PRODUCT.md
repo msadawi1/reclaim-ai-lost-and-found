@@ -10,8 +10,8 @@ Reclaim is one product delivered as **two separate apps**:
 
 | App | Users | Platform | Framework | Folder |
 |---|---|---|---|---|
-| Claimant app | Claimants | Mobile, iOS + Android (adapting per OS) | React Native | `fyp2-claimant/` |
-| Staff & admin dashboard | Staff officers, administrator | Desktop web | Next.js | `fyp2-staff-admin/` |
+| Claimant app | Claimants | Mobile, iOS + Android (adapting per OS) | React Native | `claimant-app/` |
+| Staff & admin dashboard | Staff officers, administrator | Desktop web | Next.js | `staff-app/` |
 
 `adaptive` above applies to the claimant app. The staff & admin dashboard is `web`. Both apps share one backend, one terminology and one product identity.
 
@@ -45,7 +45,7 @@ Ownership is proven, not asserted. A found item's photo, colour, brand and disti
 - **Disclosure rule:** a found item's photo, colour, brand and distinctive features are never shown to a claimant before verification passes. Only item type and found location are visible. Verification questions only test hidden attributes, never item type or location.
 - **VLM output:** structured fields (type, colour, brand), a general description, and a list of distinctive features. Staff review and edit all of them before the record is finalised. All of them feed matching, and distinctive features also drive verification questions.
 - **Smart suggestions (FR-3)** for claimants who have no photo.
-- **Stack (planned):** PostgreSQL + pgvector, FastAPI backend, React Native claimant app (`fyp2-claimant/`), Next.js staff & admin dashboard (`fyp2-staff-admin/`).
+- **Stack (planned):** PostgreSQL + pgvector, FastAPI backend, React Native claimant app (`claimant-app/`), Next.js staff & admin dashboard (`staff-app/`).
 - **Undecided:** the VLM model, the embedding model (SBERT or Qwen3 Embedding), hosting, the attribute schema (item_type list, colour palette, VLM JSON contract), and the FYP2 presentation date.
 - **Deployment:** the report scope says the system is not deployed to real users and processes no real personal data. A pilot with MMU students and staff is optional scope only.
 - **No numeric speed targets.** Response time is measured and reported, not designed against a target.
