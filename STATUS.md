@@ -1,4 +1,4 @@
-Current Status (last updated: 15 Dec 2026)
+Current Status (last updated: 23 Dec 2026)
 
 Phase: FYP 2, full system implementation + FYP 2 report.
 FYP 1 interim report submitted July 2026 (uploaded PDF).
@@ -25,18 +25,16 @@ Backend framework: FastAPI
 AI models: not yet chosen (see AI module design)
 Hosting: TBD
 
-Build order (roadmap board, 13 Dec 2026):
+Build order (23 Dec 2026): features are built one at a time, end to end, in the order set in [`ROADMAP.md`](ROADMAP.md). This replaces the layer-by-layer order from the 13 Dec roadmap board. Next: F1, sign up and sign in.
 
-Design direction (done)
-Front-end demo (next)
-Lock attribute schema (done 15 Dec)
-Evaluation dataset and backend skeleton (in parallel)
-AI modules (design in progress)
-Evaluate and improve (time-boxed loop)
-Full CRUD
-Wire front end
-Component, integration and system testing
-UAT with the Security Department
+Work outside the feature roadmap:
+
+- Design direction (done)
+- Attribute schema (locked 15 Dec)
+- Evaluation dataset (in parallel with the features)
+- Evaluate and improve the AI modules (time-boxed loop)
+- System testing
+- UAT with the Security Department
 
 The report is written alongside the build.
 
