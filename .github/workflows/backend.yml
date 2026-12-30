@@ -4,6 +4,10 @@ on: push                      # Every push
 
 jobs:
   test:
-    runs-on: ubuntu-latest    # On a clean Linux machine
-    steps:                    # Commands in order
-      - run: echo "Hello from CI"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - run: ls
