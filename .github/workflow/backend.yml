@@ -1,0 +1,9 @@
+name: Backend
+
+on: push                      # Every push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest    # On a clean Linux machine
+    steps:                    # Commands in order
+      - run: echo "Hello from CI"
