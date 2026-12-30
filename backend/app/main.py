@@ -3,7 +3,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.models import Base
-from app.shared.core import async_engine, init_db, register_exception_handlers, setup_logging, request_id_middleware
+from app.shared.core import (
+    async_engine,
+    init_db,
+    register_exception_handlers,
+    request_id_middleware,
+    setup_logging,
+)
 from app.shared.routers import health_router
 
 

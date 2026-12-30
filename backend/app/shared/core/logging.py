@@ -1,5 +1,7 @@
 import logging
+
 from .request_id import RequestIdFilter
+
 
 def setup_logging(level: str = "INFO") -> None:
     logging.basicConfig(
