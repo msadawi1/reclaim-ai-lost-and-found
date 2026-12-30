@@ -14,7 +14,6 @@ async def get_async_session() -> AsyncIterator[AsyncSession]:
         yield session
 
 async def init_db(metadata: MetaData) -> None:
-    """Idempotent: enables pgvector and creates any missing tables."""
+    """Idempotent: creates missing tables."""
     async with async_engine.begin() as conn:
-        await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await conn.run_sync(metadata.create_all)

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.models import Base
-from app.shared.core import async_engine, init_db
+from app.shared.core import async_engine, init_db, register_exception_handlers, setup_logging, request_id_middleware
 from app.shared.routers import health_router
 
 
@@ -18,4 +18,10 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Reclaim API", lifespan=lifespan)
+
+setup_logging()
+register_exception_handlers(app)
+
+app.middleware("http")(request_id_middleware)
 app.include_router(health_router)
+
