@@ -10,4 +10,4 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v7
-      - run: ls
+      - uses: astral-sh/setup-uv@v10.4.2
