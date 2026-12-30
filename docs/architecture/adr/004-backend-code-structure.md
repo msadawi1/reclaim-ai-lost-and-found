@@ -1,6 +1,6 @@
 # ADR-004: Organise the backend by domain and feature
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 23 Dec 2026
 
 ## Context

@@ -1,6 +1,6 @@
 # ADR-001: Baseline architecture
 
-- **Status:** Proposed
+- **Status:** Accepted (section 8 settled by [ADR-007](007-separate-worker.md))
 - **Date:** 22 Dec 2026
 
 Records the reasons behind the first version of `architecture.md`. It covers several decisions at once; later ADRs cover one each.

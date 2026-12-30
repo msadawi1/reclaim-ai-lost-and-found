@@ -1,6 +1,6 @@
 # ADR-005: Organise both apps by feature
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 23 Dec 2026
 
 ## Context
