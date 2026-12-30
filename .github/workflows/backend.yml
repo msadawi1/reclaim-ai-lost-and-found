@@ -5,6 +5,8 @@ on: push                      # Every push
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql+asyncpg://test:test@localhost:5432/test
     defaults:
       run:
         working-directory: backend
