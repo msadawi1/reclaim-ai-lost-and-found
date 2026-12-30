@@ -15,3 +15,4 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync
       - run: uv run pytest
+      - run: uv run ruff check .
