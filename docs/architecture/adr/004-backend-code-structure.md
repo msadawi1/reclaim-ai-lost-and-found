@@ -1,6 +1,6 @@
 # ADR-004: Organise the backend by domain and feature
 
-- **Status:** Accepted
+- **Status:** Accepted (test location changed by [ADR-008](008-backend-test-location.md))
 - **Date:** 23 Dec 2026
 
 ## Context

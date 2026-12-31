@@ -79,7 +79,7 @@ Code raises errors. Handlers turn them into responses, in one place.
 
 | File | Contains |
 |---|---|
-| `shared/core/exceptions.py` | Base errors, such as `NotFoundError` |
+| `shared/core/exceptions.py` | Base errors, such as `NotFoundError`. Not created yet: add it with the first domain error |
 | `<domain>/exceptions.py` | Domain errors that extend a base error, such as `ItemNotFound(NotFoundError)` |
 | `shared/core/exception_handlers.py` | The handlers and `register_exception_handlers(app)`, called once in `main.py` |
 
@@ -94,7 +94,7 @@ Code raises errors. Handlers turn them into responses, in one place.
 
 | File | Contains |
 |---|---|
-| `shared/core/logging_config.py` | `setup_logging()`, called once at the top of `main.py` |
+| `shared/core/logging.py` | `setup_logging()`, called once at the top of `main.py` |
 | `shared/core/request_id.py` | Middleware that gives each request an ID, and the filter that adds it to every log line |
 
 - Create one logger per file: `logger = logging.getLogger(__name__)`.

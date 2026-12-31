@@ -1,13 +1,22 @@
 # Reclaim system architecture
 
-- **Date:** 29 Dec 2026
-- **Status:** Pending verification
+- **Date:** 31 Dec 2026
+- **Status:** Pending verification (authentication is locked: Keycloak, see [ADR-006](adr/006-keycloak-authentication.md))
 
 Summarised from the diagram below.
 
 ![Reclaim system architecture](system-architecture.webp)
 
-The diagram is out of date on sign-in: it shows "Keycloak or Clerk (TBD)", but the provider is Keycloak. See [ADR-006](adr/006-keycloak-authentication.md).
+> **The diagram is out of date and needs redrawing.** Where it differs from this file, follow this file.
+>
+> | The diagram shows | Correct |
+> |---|---|
+> | "Keycloak or Clerk (TBD)" | Keycloak. Clerk is rejected ([ADR-006](adr/006-keycloak-authentication.md)) |
+> | The auth provider in grey, as a managed third-party service | Keycloak is self-hosted |
+> | Only the web app signing in | Both apps sign in through Keycloak |
+> | One database | Two databases on one server: `reclaim` and `keycloak` |
+> | Web app in React | Next.js |
+> | "Locked FYP 2 design, 15 Dec 2026" | Still pending verification |
 
 ## Components
 
@@ -47,12 +56,12 @@ The diagram is out of date on sign-in: it shows "Keycloak or Clerk (TBD)", but t
 - **Only fast-feedback AI work is synchronous.** Cropping, extraction and claimant suggestions run while the user waits. Extraction needs verification; see "Still open".
 - **Matching runs in the background** through one queue and a worker. The worker is its own process, separate from the API, with the same code and the `reclaim` database. See [ADR-007](adr/007-separate-worker.md).
 - **AI models sit behind one swappable interface,** so a model or provider can change without affecting the rest of the system.
-- **One backend application, organised by domain and feature,** so each feature can be built and tested end to end. See [ADR-004](adr/004-backend-code-structure.md).
+- **One backend application, organised by domain and feature,** so each feature can be built and tested end to end. See [ADR-004](adr/004-backend-code-structure.md). Backend tests sit in a top-level `tests/` folder. See [ADR-008](adr/008-backend-test-location.md).
 - **Both apps are organised by feature,** using the backend's domain names. See [ADR-005](adr/005-frontend-code-structure.md).
 - **One PostgreSQL server, two databases.** `reclaim` stores both records and embeddings, using pgvector. `keycloak` belongs to Keycloak. Each has its own user, and neither user can connect to the other's database.
 - **Hidden fields are protected in the API** through role-based response models, not in the apps.
 - **Verification questions are generated once per item** and stored. Each claimant gets one attempt per item.
-- **Sign-in uses Keycloak,** self-hosted, not custom-built. The apps and the API never handle passwords. See [ADR-006](adr/006-keycloak-authentication.md).
+- **Sign-in uses Keycloak (locked),** self-hosted, not custom-built. Clerk is rejected. The apps and the API never handle passwords. See [ADR-006](adr/006-keycloak-authentication.md).
 - **Keycloak holds identity and roles; `reclaim` holds user status.** The API checks status on every request, so a suspension works immediately.
 - **Photo storage and email use external services.**
 

@@ -7,7 +7,7 @@ from sqlalchemy.exc import OperationalError
 logger = logging.getLogger(__name__)
     
 async def db_down(request: Request, exc: Exception) -> JSONResponse:
-    logger.error("Database unreachable")
+    logger.error("Database unreachable", exc_info=exc)
     return JSONResponse(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
         content={"detail": "Service temporarily unavailable"},

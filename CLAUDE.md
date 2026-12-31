@@ -18,7 +18,7 @@ There are three roles: claimant (mobile app), staff officer and administrator (w
 
 ## Repo layout
 
-- `backend/` — FYP2 API (FastAPI + PostgreSQL/pgvector). Skeleton: config, DB session and `/health` only; no tables or migrations yet.
+- `backend/` — FYP2 API (FastAPI + PostgreSQL/pgvector). Foundations only: config, DB session, health checks, exception handlers, logging with request IDs, one test. No features, tables or migrations yet.
 - `claimant-app/` — FYP2 claimant mobile app (Expo / React Native). Home and browse UI on sample data; not connected to the backend.
 - `staff-app/` — FYP2 staff & admin dashboard (Next.js). Not started; the folder is empty.
 - `fyp1-demo/` — FYP1 **Reclaim** prototype (campus lost-and-found), frontend-only presentation demo. Secondary evidence for FYP2, not requirements.
@@ -27,6 +27,9 @@ There are three roles: claimant (mobile app), staff officer and administrator (w
 - `PRODUCT.md` — FYP2 product context: terminology, principles, constraints. `STATUS.md` overrides it.
 - `DESIGN.md` — FYP2 design system ("Ocean Orchid"), shared by both FYP2 apps. Does not apply to `fyp1-demo/`.
 - `docs/architecture/` — current system architecture and its decision history (ADRs).
+- `docs/evals/` — AI evaluation plan and results. Don't edit `evaluation-plan.md` unless the user says so.
+- `evals/` — evaluation files: prompts, datasets, runs and scripts. Prompts are versioned: add a new file, don't edit an old one.
+- `.github/workflows/backend.yml` — backend CI: Ruff, then pytest, on every push.
 - `docs/domain/` — feature list mapped to the FYP1 requirements (`features.md`) and the Security Department's lost-and-found SOP.
 - `design-inspirations/`, `.impeccable/` — design references / Impeccable tool config, not app code.
 
@@ -58,18 +61,20 @@ The FYP1 report lives outside this repo at `C:\Users\Moham\Documents\fyp1-report
 
 ## Backend (`backend/`)
 
-Read `backend/README.md` before adding code: it defines the structure, the layers and what each may import (`router → service → repository → models`). Never return an ORM model from a router. Code is organised by domain (`accounts`, `found_items`, `lost_reports`, `matching`, `claims`), then by feature, with common code in `app/shared/`. The README shows the target layout; the domain folders are still empty. Create a feature folder only when building that feature.
+Read `backend/README.md` before adding code: it defines the structure, the layers and what each may import (`router → service → repository → models`). Never return an ORM model from a router. Code is organised by domain (`accounts`, `found_items`, `lost_reports`, `matching`, `claims`), then by feature, with common code in `app/shared/`. The README shows the target layout; the domain folders are still empty. Create a feature folder only when building that feature. Tests go in the top-level `tests/`, with one folder per domain and one file per feature.
 
 Python 3.13, managed with `uv`. Run inside `backend/`:
 
 ```
-docker start reclaim-db          # Postgres 19 + pgvector on :5432; does not restart after a reboot
+docker compose up -d             # Postgres 18 + pgvector on :5432, Keycloak on :8080; does not restart after a reboot
 uv sync                          # install dependencies
 uv run fastapi dev app/main.py   # dev server
 uv run alembic current           # check migration state / DB connection
+uv run ruff check .              # lint
+uv run pytest                    # tests
 ```
 
-- Copy `.env.example` to `.env` for `DATABASE_URL`. Never commit `.env`.
+- Copy `.env.example` to `.env` for `DATABASE_URL` and the passwords `compose.yaml` needs. Never commit `.env`.
 - Keep the Windows `postgresql-x64-15` service stopped; it can clash on port 5432.
 - Import every new model in `app/models.py`, or `init_db` and Alembic autogenerate won't see it.
 - `init_db()` runs `create_all` on startup, so new tables can appear before Alembic has a migration for them and autogenerate will then miss them.

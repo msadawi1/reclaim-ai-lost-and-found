@@ -34,7 +34,6 @@ backend/app/
       router.py           # HTTP endpoints
       schemas.py          # request and response shapes
       service.py          # business logic
-      tests/
   accounts/  lost_reports/  matching/  claims/
   shared/
     core/                 # config, database, security
@@ -42,6 +41,7 @@ backend/app/
     routers/              # health check
   models.py               # imports every domain's models
   main.py
+backend/tests/            # one folder per domain, one file per feature
 ```
 
 - Imports go one way: `router → service → repository → models`.
@@ -96,4 +96,4 @@ Not started. It will follow the layout above, with these differences:
 
 ## Decisions
 
-The reasons are recorded in [ADR-004](docs/architecture/adr/004-backend-code-structure.md) for the backend and [ADR-005](docs/architecture/adr/005-frontend-code-structure.md) for the apps.
+The reasons are recorded in [ADR-004](docs/architecture/adr/004-backend-code-structure.md) and [ADR-008](docs/architecture/adr/008-backend-test-location.md) for the backend, and [ADR-005](docs/architecture/adr/005-frontend-code-structure.md) for the apps.

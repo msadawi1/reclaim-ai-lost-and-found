@@ -21,7 +21,7 @@ async def ready(session: Annotated[AsyncSession, Depends(get_async_session)]):
             text("SELECT 1 FROM pg_extension WHERE extname = 'vector'")
         )
         
-    has_pgvector = result is not None
+    has_pgvector = result.scalar() is not None
     
     if not has_pgvector:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="pgvector is not installed")

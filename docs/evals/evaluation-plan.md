@@ -1,6 +1,6 @@
 # Reclaim: AI evaluation plan
 
-Last updated: 30 Dec 2026
+Last updated: 31 Dec 2026
 
 This file says **what** we evaluate, **how** we score it and **which models** we compare. Results go in `results.md`. When a model is chosen, the choice gets its own ADR.
 
@@ -62,8 +62,8 @@ In the first case, keep tailoring the rubrics
 | P1 | Lock all models by 17 Jan 2027 | Leaves time to build and write the report |
 | P2 | Keep the detector and the LLM only if they beat the simpler option | Fewer models to host and explain |
 | P3 | Staff confirm marks one by one | D2 assumes staff really check |
-| P4 | Add text-only lookalike records to the matching test | 60 items over 13 categories is too easy |
-| P5 | Keep a separate dev set for choosing models, and run the test set only once | Reporting on the items used to choose a model makes the scores look better than they are. Sizes not agreed yet |
+| P4 | Add text-only lookalike records to the matching test | 45 items over 9 categories is too easy |
+| P5 | Keep a separate dev set for choosing models, and run the test set only once | Reporting on the items used to choose a model makes the scores look better than they are. Sizes are in section 4 |
 | P6 | Review contradictions too, not only added details | The label can be wrong there as well: the first watch label said "shark", but the photo shows a marlin or swordfish |
 
 ## 3. Scoring extraction
@@ -122,11 +122,16 @@ Two texts are the **same** if:
 
 ## 4. Datasets
 
+9 of the 11 categories are tested: `device`, `electronic_accessory`, `wallet`, `bag`, `clothing`, `watch`, `water_bottle`, `keys` and `other`. `id_card` and `access_card` are left out. The full list is in `STATUS.md`.
+
 | Set | Size | Used for |
 |---|---|---|
-| **Dev** | 52 photos (each category gets 2 different items), good and bad photos | Comparing models and prompts. Mistakes are fine here |
-| **Test** | 65 items (each category gets 5 different items), 130 photos | Chapter 6 results. Run once, after the models are locked |
+| **Dev** | 18 items (each category gets 2 different items), 36 photos | Comparing models and prompts. Mistakes are fine here |
+| **Test** | 45 items (each category gets 5 different items), 90 photos | Chapter 6 results. Run once, after the models are locked |
 
+- Total: 63 items and 126 photos.
+- Each item is photographed twice, once well and once badly.
+- Mix the kinds of item inside `device` and `electronic_accessory`, because each holds very different items.
 - Dev and test items never overlap.
 - Write the label from the photo, **before** running any model.
 - Use `null` for anything the photo doesn't show.
